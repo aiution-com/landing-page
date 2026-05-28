@@ -3,18 +3,18 @@ import Container from "./Container.astro"
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 
 const menuitems = [
-  { href: '/about', label: 'About us' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#projects', label: 'Use Cases' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/articles', label: 'Blog'},
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/case-studies', label: 'Case Studies' },
+  { href: '/articles', label: 'Insights' },
+  { href: '/contact', label: 'Contact' },
 ];
 
-const navButton = { href: 'https://aiution.fillout.com/t/iS9jRTekQbus', label: 'Request a quote' };
+const navButton = { href: '/contact', label: 'Security Consultation' };
 ---
 
 <div class="mt-20">
-<nav class="w-full top-0 left-0 z-50 fixed bg-white">
+<nav class="w-full top-0 left-0 z-50 fixed bg-white/95 backdrop-blur border-b border-zinc-200">
   <Container>
   <header class="flex flex-col lg:flex-row justify-between items-center my-5">
     <Astronav>
@@ -28,13 +28,13 @@ const navButton = { href: 'https://aiution.fillout.com/t/iS9jRTekQbus', label: '
       </div>
       <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0">
         <ul class="font-medium flex flex-col p-4 lg:p-0 mt-4 border rounded-lg lg:flex-row lg:space-x-8 lg:mt-0 lg:border-0">
-          {menuitems.map((item, index) => (
+          {menuitems.map((item) => (
             <li>
-                <a href={item.href} class="block py-2 px-3 text-black rounded lg:bg-transparent lg:p-0">{item.label}</a>
+                <a href={item.href} class="block py-2 px-3 text-zinc-900 hover:text-primary rounded lg:bg-transparent lg:p-0">{item.label}</a>
             </li>
           ))}
           <div class="lg:hidden flex items-center justify-center mt-3 gap-4">
-              <a class="px-9 py-5 rounded-2xl border border-zinc-900 bg-white hover:bg-black text-black hover:text-white inline-flex" href={navButton.href} target="_blank"><h2 class="text-center text-xl font-normal leading-7">{navButton.label}</h2>
+              <a class="px-5 py-3 rounded-lg border border-zinc-900 bg-zinc-900 hover:bg-white text-white hover:text-black inline-flex" href={navButton.href}><h2 class="text-center text-base font-normal leading-7">{navButton.label}</h2>
               </a>
           </div>
         </ul>
@@ -42,7 +42,7 @@ const navButton = { href: 'https://aiution.fillout.com/t/iS9jRTekQbus', label: '
     </Astronav>
     <div>
       <div class="hidden lg:flex items-center gap-4">
-        <a class="px-9 py-5 rounded-2xl border border-zinc-900 bg-white hover:bg-black text-black hover:text-white inline-flex" href={navButton.href} target="_blank"><h2 class="text-center text-xl font-normal leading-7">{navButton.label}</h2>
+        <a class="px-5 py-3 rounded-lg border border-zinc-900 bg-zinc-900 hover:bg-white text-white hover:text-black inline-flex" href={navButton.href}><h2 class="text-center text-base font-normal leading-7">{navButton.label}</h2>
         </a>
       </div>
     </div>

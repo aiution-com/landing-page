@@ -35,14 +35,21 @@
 
 /* markdown style */
 .content p {
-  margin: 20px 0;
+  margin: 28px 0;
   font-size: 1.1rem;
+  line-height: 1.85;
 }
 
 .content h2 {
-  margin: 20px 0;
-  font-size: 1.4rem;
-  font-weight: bold;
+  margin: 48px 0 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.content h3 {
+  margin: 36px 0 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 /* accordion style */

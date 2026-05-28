@@ -5,20 +5,19 @@ import ArticleCard from "../../components/ArticleCard.astro";
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from "astro:content";
 
-const currentPage: number | null = +Astro.url.searchParams.get('page')! || 1;
-
 const allBlogArticles: CollectionEntry<'blog'>[] = (await getCollection('blog'))
   .sort((a:CollectionEntry<'blog'>, b:CollectionEntry<'blog'>) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 ---
 
-<Layout title="Aiution - Blog">
+<Layout title="Aiution Insights - Secure AI for Professional Services">
 	<main class="space-y-20">
 		<Container>
-            <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
-                <div class="mx-auto max-w-screen-sm text-center lg:mb-16 mb-8">
-                    <h2 class="mb-4 text-3xl lg:text-4xl tracking-tight font-extrabold text-gray-900">Our Blog</h2>
-                    <p class="font-light text-gray-500 sm:text-xl">We use an agile approach to test assumptions and connect with the needs of your audience early and often.</p>
+            <div class="py-10 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
+                <div class="mx-auto max-w-screen-sm text-center lg:mb-16 mb-10">
+                    <p class="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Insights</p>
+                    <h1 class="mb-4 text-4xl font-medium tracking-tight text-zinc-900 lg:text-5xl">Secure AI for professional services</h1>
+                    <p class="text-zinc-600 sm:text-xl leading-8">Practical thinking on AI security, governance, shadow AI, and production delivery for consulting firms.</p>
                 </div>
                 <div class="grid gap-8 lg:grid-cols-2">
                     {allBlogArticles.map(article => (
