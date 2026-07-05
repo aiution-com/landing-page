@@ -1,52 +1,55 @@
 ---
-import Container from "./Container.astro"
+import Container from "./Container.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 
 const menuitems = [
-  { href: '/about', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { href: '/case-studies', label: 'Case Studies' },
-  { href: '/articles', label: 'Insights' },
-  { href: '/contact', label: 'Contact' },
+  { href: "/about", label: "Who we are" },
+  { href: "/services", label: "What we do" },
+  { href: "/case-studies", label: "Our work" },
+  { href: "/learn/llms", label: "How LLMs work" },
+  { href: "/contact", label: "Get in touch" },
 ];
-
-const navButton = { href: '/contact', label: 'Security Consultation' };
 ---
 
-<div class="mt-20">
-<nav class="w-full top-0 left-0 z-50 fixed bg-white/95 backdrop-blur border-b border-zinc-200">
-  <Container>
-  <header class="flex flex-col lg:flex-row justify-between items-center my-5">
-    <Astronav>
-      <div class="flex w-full lg:w-auto items-center justify-between">
-        <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
-          <img src="/Logo.svg" class="h-8" alt="Logo" />
-        </a>
-        <div class="block lg:hidden">
-          <MenuIcon class="w-8 h-8 text-black" />
-        </div>
-      </div>
-      <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0">
-        <ul class="font-medium flex flex-col p-4 lg:p-0 mt-4 border rounded-lg lg:flex-row lg:space-x-8 lg:mt-0 lg:border-0">
-          {menuitems.map((item) => (
-            <li>
-                <a href={item.href} class="block py-2 px-3 text-zinc-900 hover:text-primary rounded lg:bg-transparent lg:p-0">{item.label}</a>
-            </li>
-          ))}
-          <div class="lg:hidden flex items-center justify-center mt-3 gap-4">
-              <a class="px-5 py-3 rounded-lg border border-zinc-900 bg-zinc-900 hover:bg-white text-white hover:text-black inline-flex" href={navButton.href}><h2 class="text-center text-base font-normal leading-7">{navButton.label}</h2>
-              </a>
+<div class="mt-16">
+  <nav class="fixed left-0 top-0 z-50 w-full border-b border-[rgba(15,23,42,0.08)] bg-[rgba(251,251,249,0.96)] backdrop-blur-xl">
+    <Container>
+      <Astronav closeOnClick>
+        <header class="grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr]">
+          <a href="/" class="col-start-1 row-start-1 flex h-16 items-center">
+            <img
+              src="/Logo.svg"
+              alt="Aiution"
+              class="h-7 w-auto"
+              width="140"
+              height="35"
+              loading="eager"
+              decoding="async"
+            />
+          </a>
+
+          <div class="col-start-2 row-start-1 flex h-16 items-center lg:hidden">
+            <MenuIcon class="h-6 w-6 text-zinc-900" />
           </div>
-        </ul>
-      </MenuItems>
-    </Astronav>
-    <div>
-      <div class="hidden lg:flex items-center gap-4">
-        <a class="px-5 py-3 rounded-lg border border-zinc-900 bg-zinc-900 hover:bg-white text-white hover:text-black inline-flex" href={navButton.href}><h2 class="text-center text-base font-normal leading-7">{navButton.label}</h2>
-        </a>
-      </div>
-    </div>
-  </header>
-</Container>
-</nav>
+
+          <MenuItems
+            class="astronav-items col-span-2 row-start-2 hidden w-full max-lg:border-t max-lg:border-[rgba(15,23,42,0.08)] max-lg:pb-4 max-lg:pt-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex lg:h-16 lg:items-center lg:justify-center lg:border-0 lg:pb-0 lg:pt-0"
+          >
+            <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-6">
+              {menuitems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="block py-3.5 text-base font-medium text-zinc-800 transition hover:text-zinc-900 max-lg:border-b max-lg:border-[rgba(15,23,42,0.06)] max-lg:last:border-b-0 lg:py-0 lg:text-sm lg:text-zinc-600"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </MenuItems>
+        </header>
+      </Astronav>
+    </Container>
+  </nav>
 </div>

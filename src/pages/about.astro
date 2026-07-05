@@ -5,155 +5,157 @@ import Layout from "../layouts/Layout.astro";
 const team = [
   {
     title: "AI Solution Architecture",
-    body: "They've built AI systems inside the kinds of firms you're competing with. They know what gets used and what dies in a pilot.",
+    body: "Systems built for environments where adoption, security, and delivery speed all matter at once.",
     icon: "M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15",
   },
   {
-    title: "Security & Governance",
-    body: "The person your CISO should talk to before you build anything. They find the risks you haven't thought to ask about yet.",
+    title: "Security and governance",
+    body: "Controls, assessments, and operating models designed for teams using AI in live work — not policy decks that sit unused.",
     icon: "M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z",
   },
   {
-    title: "MLOps & Production Delivery",
-    body: "They don't consider a project done until your team can run it without us. That's a different standard than most AI shops hold themselves to.",
+    title: "Production delivery",
+    body: "Work is not done at demo. Systems need observability, ownership, and a path your team can run without us.",
     icon: "M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z",
   },
 ];
 
 const principles = [
   "Client confidentiality is a product requirement, not a policy afterthought.",
-  "Governance must be usable by consultants moving at deal and delivery speed.",
+  "Governance must be usable by teams moving at real delivery speed.",
   "Production AI needs observability, audit trails, access controls, and clear ownership.",
 ];
 
 const approach = [
   {
     title: "Discovery",
-    body: "We learn how things actually work — not how they're documented, but how they run under deadline pressure.",
+    body: "We learn how things actually work — not how they're documented, but how they run under pressure.",
   },
   {
-    title: "Secure Design",
-    body: "Security architecture before a single line of code. This is where most projects go wrong, and it's fixable before it's expensive.",
+    title: "Secure design",
+    body: "Security architecture before implementation. Most problems are cheaper to fix here than after rollout.",
   },
   {
     title: "Development",
-    body: "We build systems your team will actually use, not just ones that pass an internal demo.",
+    body: "Systems teams will actually use, not ones that only pass an internal demo.",
   },
   {
     title: "Deployment",
-    body: "We don't consider it shipped until your team can run it confidently and knows exactly what to do if something breaks.",
+    body: "Shipped means your team can run it and knows what to do when something breaks.",
   },
   {
     title: "Monitoring",
-    body: "Ongoing visibility into how the system is being used, where risk is accumulating, and what to address next.",
+    body: "Ongoing visibility into usage, risk accumulation, and what to address next.",
   },
 ];
 ---
 
-<Layout title="About Aiution - Ex-Consulting AI Experts">
-  <main class="space-y-20 pb-20">
-    <Container>
-      <section class="grid gap-12 py-16 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-        <div>
-          <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Our Story</p>
-          <h1 class="mt-5 text-5xl font-medium leading-tight text-zinc-900 md:text-6xl">Built by someone who got tired of watching it go wrong.</h1>
-          <p class="mt-6 text-xl leading-8 text-zinc-700">Shivam Maurya started Aiution after seeing the same pattern repeat across professional services environments: teams adopting AI faster than anyone could build sensible guardrails around it. The gap between "we should do this safely" and "here's how" shouldn't be that wide — so he built the thing to close it.</p>
-        </div>
-        <div class="rounded-lg border border-zinc-200 bg-zinc-100 p-8">
-          <p class="text-2xl leading-9 text-zinc-900">"I build AI the way I wish it had existed when I was the one dealing with the client confidentiality problem — secure, governed, and actually usable."</p>
-          <p class="mt-4 text-base font-medium text-zinc-500">— Shivam Maurya, Founder</p>
-        </div>
-      </section>
-    </Container>
-
-    <section class="bg-zinc-900 py-16 text-white">
+<Layout
+  title="About Aiution - Enterprise AI Execution and Governance"
+  description="Aiution helps enterprises implement AI governance, modernization, reliability, and operating control with delivery discipline."
+>
+  <main class="min-w-0 overflow-x-clip pb-20">
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
       <Container>
-        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p class="text-sm font-medium uppercase tracking-[0.18em] text-primary">Why Aiution</p>
-            <h2 class="mt-4 text-4xl font-medium leading-tight md:text-5xl">We understand both sides — and that's genuinely rare.</h2>
+        <div class="grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
+          <div class="min-w-0">
+            <p class="section-label">Our story</p>
+            <h1 class="mt-5 font-SpaceGrotesk text-4xl font-bold leading-tight text-zinc-900 md:text-5xl">
+              Built by someone who got tired of watching it go <span class="text-primary">wrong</span>.
+            </h1>
+            <p class="mt-6 text-xl leading-8 text-zinc-700">
+              Shivam Maurya started Aiution after seeing the same pattern repeat: teams adopting AI faster than anyone could build sensible guardrails around it. The gap between "we should do this safely" and "here's how" should not be that wide.
+            </p>
           </div>
-          <div class="grid gap-4">
+          <div class="min-w-0 border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.72)] p-6 sm:p-8">
+            <p class="text-xl leading-9 text-zinc-900">
+              "I build AI the way I wish it had existed when confidentiality, governance, and delivery pressure all landed on the same desk — secure, governed, and actually usable."
+            </p>
+            <p class="mt-4 text-base font-medium text-zinc-600">— Shivam Maurya, Founder</p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-zinc-900 text-white">
+      <Container>
+        <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,0.85fr)_1fr]">
+          <div class="min-w-0">
+            <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">Why Aiution</p>
+            <h2 class="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
+              We understand implementation and operating reality — not just the model layer.
+            </h2>
+          </div>
+          <div class="grid gap-3">
             {principles.map((principle) => (
-              <div class="rounded-lg border border-zinc-700 p-6 text-lg leading-7 text-zinc-200">{principle}</div>
+              <div class="border border-zinc-700 p-5 text-base leading-7 text-zinc-200">{principle}</div>
             ))}
           </div>
         </div>
       </Container>
     </section>
 
-    <Container>
-      <section>
-        <div class="mb-10">
-          <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Founder</p>
-          <h2 class="mt-4 text-4xl font-medium text-zinc-900">The person behind it</h2>
-        </div>
+    <section class="border-b border-[rgba(15,23,42,0.08)]">
+      <Container>
+        <div class="py-16">
+          <p class="section-label">Founder</p>
+          <h2 class="mt-5 text-3xl font-semibold text-zinc-900 md:text-4xl">The person behind it</h2>
 
-        <!-- Founder card -->
-        <div class="grid gap-8 rounded-lg border border-zinc-200 bg-white p-8 lg:grid-cols-[auto_1fr] lg:p-10">
-          <!-- Avatar -->
-          <div class="flex h-20 w-20 items-center justify-center rounded-lg bg-zinc-900 text-2xl font-medium text-white flex-shrink-0">
-            SM
-          </div>
-          <!-- Bio -->
-          <div>
+          <div class="mt-8 min-w-0 border border-[rgba(15,23,42,0.08)] bg-white p-6 sm:p-8 lg:p-10">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="text-2xl font-medium text-zinc-900">Shivam Maurya</h3>
-              <span class="rounded bg-zinc-100 px-2.5 py-1 text-sm text-zinc-600">Founder, Aiution</span>
-              <span class="rounded bg-zinc-100 px-2.5 py-1 text-sm text-zinc-600">Director, PWM Group</span>
+              <h3 class="text-2xl font-semibold text-zinc-900">Shivam Maurya</h3>
+              <span class="border border-[rgba(15,23,42,0.1)] px-2.5 py-1 text-sm text-zinc-600">Founder, Aiution</span>
+              <span class="border border-[rgba(15,23,42,0.1)] px-2.5 py-1 text-sm text-zinc-600">Director, PWM Group</span>
             </div>
-            <p class="mt-4 text-lg leading-8 text-zinc-600">Shivam built Aiution out of a recurring frustration — watching consulting teams adopt AI tools faster than firms could build sensible guardrails around them. He brings together AI engineering depth and a builder's understanding of professional services delivery: what gets used under pressure, what gets ignored, and where security actually breaks down in practice.</p>
-            <p class="mt-4 text-lg leading-8 text-zinc-600">Alongside Aiution, Shivam leads PWM Group, giving the team a foundation in both enterprise software delivery and the operational realities of running client-facing work at pace.</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a href="https://programmingwithmaurya.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-700 hover:border-zinc-900 hover:text-zinc-900">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
-                </svg>
-                programmingwithmaurya.com
+            <p class="mt-4 text-lg leading-8 text-zinc-700">
+              Shivam built Aiution out of a recurring frustration — watching teams adopt AI tools faster than organizations could build sensible guardrails around them. He brings together AI engineering depth and an understanding of what gets used under pressure, what gets ignored, and where security actually breaks down.
+            </p>
+            <p class="mt-4 text-lg leading-8 text-zinc-700">
+              Alongside Aiution, Shivam leads PWM Group, giving the team a foundation in enterprise software delivery and the operational realities of running client-facing work at pace.
+            </p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="https://linkedin.com/in/shivam--maurya" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-2 border border-[rgba(15,23,42,0.12)] px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-900">
+                LinkedIn
               </a>
-              <a href="mailto:contact@aiution.com" class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-700 hover:border-zinc-900 hover:text-zinc-900">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
-                contact@aiution.com
+              <a href="https://programmingwithmaurya.com" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-2 border border-[rgba(15,23,42,0.12)] px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-900">
+                <span class="break-all">programmingwithmaurya.com</span>
               </a>
             </div>
           </div>
-        </div>
 
-        <!-- Expertise pillars -->
-        <div class="mt-6 grid gap-5 md:grid-cols-3">
-          {team.map((member) => (
-            <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-6">
-              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-zinc-100">
-                <svg class="h-6 w-6 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d={member.icon} />
-                </svg>
+          <div class="mt-6 grid gap-px border border-[rgba(15,23,42,0.08)] bg-[rgba(15,23,42,0.08)] md:grid-cols-3">
+            {team.map((member) => (
+              <div class="min-w-0 bg-white p-6">
+                <div class="mb-4 flex h-10 w-10 items-center justify-center border border-[rgba(15,23,42,0.08)]">
+                  <svg class="h-5 w-5 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d={member.icon} />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-zinc-900">{member.title}</h3>
+                <p class="mt-3 text-base leading-7 text-zinc-700">{member.body}</p>
               </div>
-              <h3 class="text-lg font-medium text-zinc-900">{member.title}</h3>
-              <p class="mt-3 text-base leading-6 text-zinc-600">{member.body}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </section>
-    </Container>
+      </Container>
+    </section>
 
-    <Container>
-      <section>
-        <div class="mb-10 max-w-3xl">
-          <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Methodology</p>
-          <h2 class="mt-4 text-4xl font-medium text-zinc-900">How we work</h2>
+    <section>
+      <Container>
+        <div class="py-16">
+          <p class="section-label">Methodology</p>
+          <h2 class="mt-5 text-3xl font-semibold text-zinc-900 md:text-4xl">How we work</h2>
+          <div class="mt-8 grid gap-px border border-[rgba(15,23,42,0.08)] bg-[rgba(15,23,42,0.08)] md:grid-cols-5">
+            {approach.map((step, index) => (
+              <div class="min-w-0 bg-white p-5">
+                <p class="font-Mono text-sm font-medium text-zinc-500">0{index + 1}</p>
+                <h3 class="mt-3 text-lg font-semibold text-zinc-900">{step.title}</h3>
+                <p class="mt-3 text-sm leading-6 text-zinc-700">{step.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div class="grid gap-4 md:grid-cols-5">
-          {approach.map((step, index) => (
-            <div class="rounded-lg border border-zinc-200 bg-zinc-100 p-6">
-              <p class="text-sm font-medium text-zinc-500">0{index + 1}</p>
-              <h3 class="mt-4 text-xl font-medium text-zinc-900">{step.title}</h3>
-              <p class="mt-3 text-base leading-6 text-zinc-600">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </Container>
+      </Container>
+    </section>
   </main>
 </Layout>

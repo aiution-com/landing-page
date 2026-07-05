@@ -2,11 +2,12 @@
 import "../styles/global.css";
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import BackgroundField from "../components/BackgroundField.astro";
 import { ViewTransitions } from 'astro:transitions';
 
 const {
-  title = "Aiution - Secure AI Solutions for Consulting Firms",
-  description = "Aiution helps consulting firms in the US, UK, Singapore, and UAE deploy secure, governed, production-grade AI solutions built by ex-consulting AI engineers."
+  title = "Aiution - Enterprise AI Execution, Governance, and Modernization",
+  description = "Aiution helps companies implement AI governance, modernize workflows, optimize AI spend, and operate secure, reliable AI systems."
 } = Astro.props;
 ---
 
@@ -22,7 +23,7 @@ const {
       name="description"
       content={description}
     />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <ViewTransitions />
     <!-- Google Analytics -->
     <script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-8EETQ6JQNV"></script>
@@ -33,9 +34,34 @@ const {
       gtag('config', 'G-8EETQ6JQNV');
     </script>
   </head>
-  <body class="bg-white font-SpaceGrotesk">
+  <body class="enterprise-shell overflow-x-clip bg-white font-Manrope antialiased">
+    <BackgroundField />
     <Navbar />
     <slot />
     <Footer />
+    <script is:inline>
+      const root = document.documentElement;
+      const setPointer = (x, y) => {
+        root.style.setProperty("--pointer-x", `${x}px`);
+        root.style.setProperty("--pointer-y", `${y}px`);
+      };
+
+      setPointer(window.innerWidth * 0.72, 220);
+
+      window.addEventListener("pointermove", (event) => {
+        setPointer(event.clientX, event.clientY);
+      }, { passive: true });
+
+      const trackPageView = () => {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "page_view", {
+            page_path: window.location.pathname + window.location.search,
+            page_title: document.title,
+          });
+        }
+      };
+
+      document.addEventListener("astro:page-load", trackPageView);
+    </script>
   </body>
 </html>

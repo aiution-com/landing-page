@@ -7,7 +7,11 @@ import vercel from '@astrojs/vercel/serverless';
 export default defineConfig({
   integrations: [
     tailwind(),
-    partytown()
+    partytown({
+      config: {
+        forward: ["dataLayer.push", "gtag"],
+      },
+    }),
   ],
   output: 'server',
   adapter: vercel(),

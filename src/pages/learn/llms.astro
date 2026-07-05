@@ -1,0 +1,1731 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/Container.astro";
+---
+
+<Layout 
+  title="How LLMs Think — A Living Visual Journey | Aiution"
+  description="An entirely interactive, graphical adventure into the mind of Large Language Models. Start playful. Scroll deeper. Watch the magic become real mathematics you can touch."
+>
+  <main class="bg-[#F8F7F4] text-zinc-900 overflow-x-hidden font-SpaceGrotesk">
+    <!-- ============================================ -->
+    <!-- HERO — THE ORACLE -->
+    <!-- ============================================ -->
+    <section class="relative min-h-[100dvh] flex items-center justify-center border-b border-zinc-200/60 bg-white">
+      <!-- Living Oracle Canvas -->
+      <canvas id="oracle-canvas" class="absolute inset-0 w-full h-full" style="mix-blend-mode: multiply;"></canvas>
+
+      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/90 backdrop-blur border border-zinc-200 text-xs tracking-[2px] text-zinc-500 mb-6">
+          A CREATURE THAT GUESSES THE NEXT WORD
+        </div>
+
+        <h1 class="text-[72px] md:text-[92px] leading-[.92] font-medium tracking-[-4.2px] mb-6">
+          Meet the<br>Word Oracle.
+        </h1>
+        <p class="max-w-md mx-auto text-2xl text-zinc-600 tracking-tight">
+          It doesn't understand.<br>
+          It only dreams what comes next.
+        </p>
+
+        <div class="mt-10 flex flex-col items-center gap-3">
+          <button onclick="document.getElementById('first-play').scrollIntoView({behavior:'smooth'})" 
+                  class="group flex items-center gap-3 rounded-2xl bg-zinc-900 text-white px-9 py-4 text-lg font-medium active:scale-[0.985] transition">
+            Play with it <span class="transition group-hover:rotate-45 inline-block">→</span>
+          </button>
+          <div class="text-[10px] tracking-[2px] text-zinc-400">SCROLL TO GO DEEPER • EVERYTHING IS ALIVE</div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs tracking-[3px] text-zinc-400 flex flex-col items-center">
+        BEGIN THE JOURNEY <span class="text-xl mt-1">↓</span>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 1: THE SIMPLEST MAGIC -->
+    <!-- ============================================ -->
+    <!-- ============================================ -->
+    <!-- LEVEL 1: THE MODEL ONLY SPEAKS IN PROBABILITIES (MATH-FIRST) -->
+    <!-- ============================================ -->
+    <section id="first-play" class="pt-16 pb-20 border-b border-zinc-200/70 bg-white">
+      <Container>
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <div class="text-xs tracking-[3px] text-primary mb-2">LEVEL 1 — THE ONLY THING IT EVER DOES</div>
+          <h2 class="text-6xl tracking-[-1.8px] font-medium leading-none">The model does not "know" words.<br>It only produces numbers that add up to 100%.</h2>
+          <p class="mt-5 text-xl text-zinc-600">This is the entire foundation of how every LLM works.</p>
+        </div>
+
+        <!-- The Real Mathematical Heart -->
+        <div class="max-w-[1100px] mx-auto">
+          <div class="rounded-3xl border border-zinc-200 bg-[#F8F7F4] p-8 lg:p-10">
+
+            <!-- Prompt -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-semibold text-sm tracking-widest text-zinc-500">THE PROMPT YOU GIVE IT</div>
+                <div class="text-[10px] text-zinc-400">Change it and watch the math move</div>
+              </div>
+              <input id="math-prompt" type="text" value="The capital of France is" 
+                     class="w-full text-3xl md:text-4xl font-light tracking-[-0.5px] bg-white border border-zinc-300 rounded-2xl px-7 py-4 focus:outline-none focus:border-primary"
+                     oninput="updateMathDistribution()">
+            </div>
+
+            <!-- Two-column math visualization -->
+            <div class="grid lg:grid-cols-2 gap-6">
+              
+              <!-- Raw Scores (Logits) -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-6">
+                <div class="flex items-baseline justify-between mb-3">
+                  <div>
+                    <span class="font-semibold">Raw Scores</span> 
+                    <span class="text-xs text-zinc-400">(what the model really thinks before math)</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-zinc-500">LOGITS</div>
+                </div>
+                <canvas id="logits-canvas" width="480" height="210" class="w-full"></canvas>
+                <div class="mt-2 text-[11px] text-zinc-500">These numbers can be any positive or negative value. They are meaningless by themselves.</div>
+              </div>
+
+              <!-- After Softmax (Probabilities) -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-6">
+                <div class="flex items-baseline justify-between mb-3">
+                  <div>
+                    <span class="font-semibold">After the Mathematics</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-emerald-600">PROBABILITIES • SUM = 1.000</div>
+                </div>
+                <canvas id="probs-canvas" width="480" height="210" class="w-full"></canvas>
+                <div id="prob-sum" class="mt-2 text-sm font-mono text-emerald-600 font-medium">Sum of all probabilities = 1.000000</div>
+              </div>
+
+            </div>
+
+            <!-- Temperature + Sampling controls -->
+            <div class="mt-6 flex flex-col lg:flex-row items-center gap-4 lg:gap-6 bg-white border border-zinc-200 rounded-2xl p-5">
+              <div class="flex-1 w-full">
+                <div class="flex justify-between text-xs mb-1.5">
+                  <div class="font-medium">TEMPERATURE <span class="text-zinc-400">(how sharp or fuzzy the math becomes)</span></div>
+                  <div id="temp-value" class="font-mono text-primary font-semibold">1.00</div>
+                </div>
+                <input type="range" id="math-temp" min="0.1" max="2.5" step="0.05" value="1.0" 
+                       class="w-full accent-primary" oninput="updateMathDistribution()">
+                <div class="flex justify-between text-[10px] text-zinc-400 mt-0.5">
+                  <div>0.1 → very confident (peaky)</div>
+                  <div>2.5 → very creative (flat)</div>
+                </div>
+              </div>
+
+              <button onclick="sampleNextWordMath()" 
+                      class="whitespace-nowrap rounded-2xl bg-zinc-900 text-white px-8 py-3.5 text-sm font-medium active:bg-black transition-all w-full lg:w-auto">
+                SAMPLE A NEXT WORD USING THE ACTUAL MATH →
+              </button>
+            </div>
+
+            <!-- Live Softmax Math Panel -->
+            <div class="mt-5 text-xs bg-white border border-zinc-200 rounded-2xl p-5 font-mono">
+              <div class="text-zinc-500 mb-1">THE ACTUAL MATH THAT HAPPENS (Softmax)</div>
+              <div id="softmax-math" class="text-[13px] leading-tight text-zinc-700">
+                probability(word) = exp( logit(word) / temperature ) / Σ exp( all_logits / temperature )
+              </div>
+              <div class="mt-2 text-emerald-600" id="math-example"></div>
+            </div>
+
+            <!-- Sampling result -->
+            <div id="math-sample-result" class="mt-4 min-h-[42px] text-xl font-light text-center text-emerald-700"></div>
+
+          </div>
+        </div>
+
+        <div class="max-w-md mx-auto mt-8 text-center text-sm text-zinc-500">
+          This is the complete core idea. Everything else in LLMs is just making these numbers better.
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 2: HOW LANGUAGE BECOMES NUMBERS (BPE MATH) -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-200/70 bg-white">
+      <Container>
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <div class="text-xs tracking-[3px] text-primary mb-2">LEVEL 2 • THE ACTUAL ALGORITHM</div>
+          <h3 class="text-6xl font-medium tracking-[-1.8px] leading-none">We don't just "break" words.<br>We run statistics until we have a useful vocabulary of numbers.</h3>
+        </div>
+
+        <div class="max-w-[1100px] mx-auto">
+          <div class="rounded-3xl border border-zinc-200 bg-[#F8F7F4] p-8 lg:p-10">
+
+            <!-- Editable tiny corpus -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-semibold">Tiny Training Corpus (edit me)</div>
+                <button onclick="resetBPECorpus()" class="text-xs px-4 py-1 rounded-full border border-zinc-300 hover:bg-white">Reset examples</button>
+              </div>
+              <textarea id="bpe-corpus" rows="3" class="w-full font-mono text-sm p-4 rounded-2xl border border-zinc-300 bg-white"
+                        oninput="recomputeBPE()">the cat sat on the mat
+the dog ran in the park
+a cat and a dog
+the mat was warm</textarea>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-6">
+
+              <!-- Current Vocabulary & Merge Table -->
+              <div class="lg:col-span-3 rounded-2xl bg-white border border-zinc-200 p-6">
+                <div class="flex justify-between items-baseline mb-3">
+                  <div><span class="font-semibold">Current Vocabulary</span> <span class="text-xs text-zinc-400">(learned merges)</span></div>
+                  <button onclick="performNextBPEMerge()" class="text-sm px-5 py-1.5 rounded-xl bg-zinc-900 text-white active:bg-black">Perform next best merge →</button>
+                </div>
+
+                <div id="bpe-vocab" class="flex flex-wrap gap-2 min-h-[52px] text-sm font-mono"></div>
+
+                <div class="mt-6">
+                  <div class="text-xs text-zinc-500 mb-2">PAIR FREQUENCIES (the actual counts the algorithm uses)</div>
+                  <div id="bpe-pairs" class="text-sm font-mono bg-[#F8F7F4] border border-zinc-100 rounded-xl p-4 max-h-52 overflow-auto"></div>
+                </div>
+              </div>
+
+              <!-- Live Tokenization of your word -->
+              <div class="lg:col-span-2 rounded-2xl bg-white border border-zinc-200 p-6 flex flex-col">
+                <div class="font-semibold mb-2">Type any word → see it turned into numbers</div>
+                <input id="bpe-test-word" value="impossible" class="font-mono text-2xl border border-zinc-300 rounded-2xl px-5 py-3 mb-4"
+                       oninput="updateBPEVisualization()">
+
+                <div class="text-xs text-zinc-500 mb-1">CURRENT TOKENIZATION (with learned merges)</div>
+                <div id="bpe-token-stream" class="flex flex-wrap gap-2 p-4 bg-[#F8F7F4] rounded-2xl border border-zinc-100 min-h-[76px]"></div>
+
+                <div class="mt-auto pt-4">
+                  <div class="text-xs text-zinc-500">Integer IDs the model actually receives:</div>
+                  <div id="bpe-ids" class="font-mono text-emerald-600 mt-1 text-lg"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-6 text-xs bg-white border border-zinc-200 rounded-2xl p-5 font-mono">
+              <span class="text-zinc-500">THE MATH:</span> At every step we count how many times every adjacent pair of symbols appears. 
+              We merge the pair with the highest count. This is repeated until we reach desired vocabulary size.
+              The final mapping turns any text into a sequence of integers.
+            </div>
+
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 3: THE SECRET GEOGRAPHY -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-200/70">
+      <Container>
+        <div class="max-w-3xl mb-10">
+          <div class="text-xs tracking-[3px] text-primary mb-1">LEVEL 3 • MEANING BECOMES SPACE</div>
+          <h3 class="text-6xl font-medium tracking-[-1.8px]">Every word lives somewhere in a hidden universe.</h3>
+          <p class="mt-4 text-xl text-zinc-600">Words that feel similar live near each other. The creature discovered this on its own.</p>
+        </div>
+
+        <!-- The Living Constellation -->
+        <div class="rounded-3xl bg-white border border-zinc-200 p-8">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span class="font-semibold">The Constellation of Meaning</span>
+              <span class="ml-2 text-xs text-amber-600">DRAG THE WORDS</span>
+            </div>
+            <div class="text-xs text-zinc-500">Do the famous trick</div>
+          </div>
+
+          <canvas id="constellation-canvas" width="960" height="520" class="w-full rounded-2xl bg-[#0A0A0A] cursor-grab active:cursor-grabbing"></canvas>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="doAnalogy('king','man','woman')" class="text-sm px-6 py-2 rounded-2xl bg-zinc-900 text-white">king − man + woman</button>
+            <button onclick="doAnalogy('paris','france','italy')" class="text-sm px-6 py-2 rounded-2xl border border-zinc-300">paris − france + italy</button>
+            <button onclick="doAnalogy('queen','woman','man')" class="text-sm px-6 py-2 rounded-2xl border border-zinc-300">queen − woman + man</button>
+            <button onclick="resetConstellation()" class="text-sm px-5 py-2 rounded-2xl border border-zinc-300 ml-auto">Reset stars</button>
+          </div>
+          <div id="analogy-result" class="mt-4 min-h-[22px] text-sm font-mono text-emerald-600"></div>
+
+          <!-- Live Vector Math -->
+          <div class="mt-5 rounded-2xl border border-zinc-200 bg-[#F8F7F4] p-4 text-xs font-mono">
+            <div class="text-zinc-500 mb-1">LIVE VECTOR MATH (when you use the buttons)</div>
+            <div id="vector-math-display" class="text-emerald-700"></div>
+          </div>
+
+          <div class="mt-3 text-center">
+            <span class="inline-block text-[11px] px-3 py-1 rounded-full bg-zinc-100 text-zinc-500">Drag words to explore geometry • Buttons show the actual arithmetic</span>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 4: ATTENTION — THE ACTUAL MATHEMATICS -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-200/70 bg-white">
+      <Container>
+        <div class="max-w-3xl mb-8">
+          <div class="text-xs tracking-[3px] text-primary mb-1">LEVEL 4 • THE CORE MECHANISM</div>
+          <h3 class="text-6xl font-medium tracking-[-1.6px]">This is the actual calculation that lets every word look at every other word.</h3>
+        </div>
+
+        <div class="rounded-3xl bg-[#0A0A0A] text-white p-8 lg:p-10">
+          <div class="mb-6">
+            <div class="text-xs tracking-widest text-white/50 mb-1.5">YOUR SENTENCE (edit to see the math change)</div>
+            <input id="attention-input" value="the cat sat on the mat" 
+                   class="w-full bg-black border border-white/20 text-2xl font-light tracking-tight rounded-2xl px-8 py-5 focus:outline-none focus:border-primary"
+                   oninput="updateFullAttentionMath()">
+          </div>
+
+          <!-- Mathematical Attention Lab -->
+          <div class="grid lg:grid-cols-2 gap-8">
+            
+            <!-- Left: Q/K/V + Scores -->
+            <div class="space-y-6">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <div class="font-semibold">Q, K, V for each token (tiny 4D vectors for demo)</div>
+                  <button onclick="randomizeAttentionVectors()" class="text-[10px] px-3 py-1 rounded border border-white/20 hover:bg-white/5">RANDOMIZE VECTORS</button>
+                </div>
+                <div id="qkv-table" class="text-xs font-mono bg-black/50 border border-white/10 rounded-2xl p-4 overflow-auto max-h-[260px]"></div>
+              </div>
+
+              <div>
+                <div class="text-xs mb-2 font-semibold">Step 1: QKᵀ scores (raw alignment)</div>
+                <div id="qk-matrix" class="font-mono text-[10px] bg-black/50 border border-white/10 rounded-2xl p-4"></div>
+              </div>
+
+              <div>
+                <div class="flex items-center gap-3 text-xs mb-2">
+                  <span class="font-semibold">Step 2: Scaled by 1/√dₖ</span>
+                  <span class="text-white/40">(prevents softmax from becoming too sharp)</span>
+                </div>
+                <div id="scaled-matrix" class="font-mono text-[10px] bg-black/50 border border-white/10 rounded-2xl p-4"></div>
+              </div>
+            </div>
+
+            <!-- Right: Softmax + Output + Visual -->
+            <div class="space-y-6">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-xs font-semibold">Step 3: Softmax → Attention weights</div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span>Temperature</span>
+                    <input type="range" id="attn-temp" min="0.3" max="2.5" step="0.1" value="1.0" class="w-24 accent-primary" oninput="updateFullAttentionMath()">
+                    <span id="attn-temp-val" class="font-mono w-8 text-right">1.0</span>
+                  </div>
+                </div>
+                <div id="softmax-weights" class="font-mono text-[10px] bg-black/50 border border-white/10 rounded-2xl p-4"></div>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold mb-2">Step 4: Output = Attention weights × V</div>
+                <div id="attention-output" class="font-mono text-[10px] bg-black/50 border border-white/10 rounded-2xl p-4"></div>
+              </div>
+
+              <!-- Beautiful visual summary -->
+              <div>
+                <div class="text-xs font-semibold mb-2">Visual summary of where each token is looking</div>
+                <canvas id="attention-web" width="520" height="280" class="w-full rounded-2xl bg-black border border-white/10"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <div id="attention-insight" class="mt-6 text-sm text-white/70 border-t border-white/10 pt-5"></div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 5: THE CREATURE DREAMS IN POSSIBILITIES -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-200/70">
+      <Container>
+        <div class="max-w-3xl mb-8">
+          <div class="text-xs tracking-[3px] text-primary mb-1">LEVEL 5 • DECISIONS ARE NOT CHOICES</div>
+          <h3 class="text-6xl font-medium tracking-[-1.6px]">It never picks one word.<br>It grows a whole field of possibilities.</h3>
+        </div>
+
+        <!-- The Possibility Field -->
+        <div class="rounded-3xl bg-white border border-zinc-200 p-8">
+          <div class="flex items-center justify-between mb-4">
+            <div><span class="font-semibold">The Possibility Field</span></div>
+            <div class="text-xs text-amber-600">DRAG THE WEATHER SLIDER</div>
+          </div>
+
+          <div class="mb-4">
+            <div id="field-prompt" class="font-mono text-xl text-zinc-600">The capital of France is</div>
+          </div>
+
+          <canvas id="possibility-field" width="940" height="340" class="w-full rounded-2xl bg-[#F8F7F4] border border-zinc-100 cursor-pointer"></canvas>
+
+          <div class="mt-6 flex items-center gap-6">
+            <div class="flex-1">
+              <div class="text-xs mb-1 text-zinc-500">TEMPERATURE — THE WEATHER OF THE DREAM</div>
+              <input type="range" id="field-temp" min="0.2" max="2.4" step="0.05" value="0.85" class="w-full accent-primary" oninput="updatePossibilityField()">
+            </div>
+            <button onclick="growNextInField()" class="rounded-2xl bg-zinc-900 text-white px-8 py-3 text-sm font-medium active:bg-black whitespace-nowrap">GROW THE NEXT WORD</button>
+          </div>
+          <div id="field-output" class="mt-4 font-mono text-xl min-h-[32px] text-emerald-700"></div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 6: IT LEARNS BY WATCHING -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-200/70 bg-white">
+      <Container>
+        <div class="max-w-3xl mb-8">
+          <div class="text-xs tracking-[3px] text-primary mb-1">LEVEL 6 • HOW THE CREATURE BECAME WISE</div>
+          <h3 class="text-6xl font-medium tracking-[-1.6px]">We showed it millions of books<br>and said "guess the next word" over and over.</h3>
+        </div>
+
+        <!-- The Living Learning Garden -->
+        <div class="rounded-3xl border border-zinc-200 bg-[#F8F7F4] p-8">
+          <div class="flex justify-between mb-4">
+            <div><span class="font-semibold">The Learning Garden</span></div>
+            <button onclick="feedTheCreature()" class="text-sm px-6 py-2 rounded-2xl bg-white border border-zinc-300 active:bg-zinc-100">FEED IT A STORY</button>
+          </div>
+
+          <canvas id="learning-garden" width="960" height="380" class="w-full rounded-2xl bg-white border border-zinc-100"></canvas>
+
+          <div class="mt-4 text-xs text-zinc-500 flex items-center justify-between">
+            <div>Every time it guesses wrong, it adjusts its dreams slightly.</div>
+            <div id="garden-loss" class="font-mono text-primary">LOSS: 2.84</div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LEVEL 7: THE INNER MACHINE (THE DEEPEST, MOST BEAUTIFUL) -->
+    <!-- ============================================ -->
+    <section class="py-20 border-b border-zinc-800 bg-[#0A0A0A] text-white">
+      <Container>
+        <div class="max-w-3xl mb-9">
+          <div class="uppercase tracking-[3px] text-xs text-primary mb-2">LEVEL 7 • THE INNER MACHINE</div>
+          <h3 class="text-6xl font-medium tracking-[-1.8px] leading-none">This is what actually happens<br>inside every time it thinks.</h3>
+          <p class="mt-4 text-xl text-white/70">You are now controlling the real mechanisms. Everything here is mathematically faithful.</p>
+        </div>
+
+        <!-- The Transformer Flow — the crown jewel -->
+        <div class="rounded-3xl bg-black border border-white/10 p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="font-semibold">The Living Transformer</div>
+            <div class="flex gap-2 text-xs">
+              <button onclick="stepTransformer()" class="px-5 py-1.5 rounded-xl border border-white/20 hover:bg-white/5">STEP ONE THOUGHT</button>
+              <button onclick="runFullThought()" class="px-5 py-1.5 rounded-xl bg-primary text-black font-medium">RUN FULL THINKING CYCLE</button>
+            </div>
+          </div>
+
+          <canvas id="transformer-flow" width="1080" height="480" class="w-full rounded-2xl bg-[#050505] border border-white/10"></canvas>
+
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+            <div class="border border-white/10 rounded-2xl p-4">
+              <div class="text-primary mb-1">TOKENS ARRIVE</div>
+              <div class="text-white/70">They become vectors in 4096-dimensional space</div>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-4">
+              <div class="text-primary mb-1">ATTENTION FLOWS</div>
+              <div class="text-white/70">Every position looks at every other position with learned eyes</div>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-4">
+              <div class="text-primary mb-1">FEED-FORWARD DREAM</div>
+              <div class="text-white/70">Each position thinks deeply about what it saw</div>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-4">
+              <div class="text-primary mb-1">PROBABILITY RIVER</div>
+              <div class="text-white/70">The final shape of what comes next</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-8 text-xs text-white/40 tracking-[1px]">YOU HAVE NOW TOUCHED THE ACTUAL MACHINE THAT POWERS EVERY MODERN AI</div>
+
+        <div class="mt-8 text-center text-sm text-white/70 max-w-xl mx-auto">
+          Every time you use ChatGPT, Claude, Gemini, or any modern AI, this exact process (with much bigger vectors and hundreds of layers) is happening in milliseconds.
+        </div>
+      </Container>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FINAL REWARD + CTA -->
+    <!-- ============================================ -->
+    <section class="py-20 bg-white border-b border-zinc-200">
+      <Container>
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="text-primary tracking-[3px] text-xs mb-3">YOU MADE IT TO THE BOTTOM</div>
+          <h3 class="text-6xl font-medium tracking-[-1.6px]">You didn't read about LLMs.<br>You played with them.</h3>
+          <p class="mt-6 text-xl text-zinc-600">That feeling you have right now? That's what it feels like to actually understand something.</p>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact" class="inline-flex justify-center rounded-2xl bg-zinc-900 px-10 py-4 text-lg text-white font-medium hover:bg-black">Build something real with this understanding →</a>
+            <a href="/" class="inline-flex justify-center rounded-2xl border border-zinc-300 px-8 py-4 text-lg hover:border-zinc-900">Back to Aiution</a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <style>
+    canvas { touch-action: none; }
+  </style>
+
+  <script is:inline>
+    // =====================================================
+    // THE ORACLE — Hero living particle guesser
+    // =====================================================
+    let oracleCtx, oracleParticles = [], oracleW, oracleH;
+
+    function initOracle() {
+      const canvas = document.getElementById('oracle-canvas');
+      if (!canvas) return;
+      oracleCtx = canvas.getContext('2d');
+      oracleW = canvas.width = canvas.offsetWidth;
+      oracleH = canvas.height = canvas.offsetHeight;
+
+      window.addEventListener('resize', () => {
+        oracleW = canvas.width = canvas.offsetWidth;
+        oracleH = canvas.height = canvas.offsetHeight;
+      });
+
+      for (let i = 0; i < 92; i++) {
+        oracleParticles.push({
+          x: Math.random() * oracleW,
+          y: Math.random() * oracleH,
+          vx: (Math.random() - .5) * .6,
+          vy: (Math.random() - .5) * .5,
+          r: Math.random() * 1.8 + .6,
+          word: ['the','next','word','dream','token','light','future'][Math.floor(Math.random()*7)],
+          life: Math.random() * 80 + 40
+        });
+      }
+
+      function draw() {
+        oracleCtx.fillStyle = 'rgba(248,247,244,0.65)';
+        oracleCtx.fillRect(0, 0, oracleW, oracleH);
+
+        oracleCtx.fillStyle = '#cdbe78';
+        oracleCtx.font = '11px monospace';
+
+        for (let p of oracleParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 0.2;
+          if (p.life < 0 || p.x < 0 || p.x > oracleW || p.y < 0 || p.y > oracleH) {
+            p.x = Math.random() * oracleW;
+            p.y = Math.random() * oracleH * .6 + oracleH * .2;
+            p.life = Math.random() * 70 + 60;
+            p.word = ['the','next','word','dream','token','light','future','shape'][Math.floor(Math.random()*8)];
+          }
+
+          oracleCtx.globalAlpha = Math.max(0.12, p.life / 90);
+          oracleCtx.fillText(p.word, p.x, p.y);
+        }
+        oracleCtx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =====================================================
+    // LEVEL 1 — MATHEMATICAL FOUNDATION: Probabilities
+    // =====================================================
+    let mathWords = ["Paris", "London", "Lyon", "the", "not", "a", "dream", "beautiful"];
+    let mathLogits = [4.8, 1.2, 2.1, 0.9, -1.4, 0.3, -0.7, 1.6]; // plausible starting values
+
+    function getPromptContext(prompt) {
+      // Simple context-aware logits (still fully deterministic and mathematical)
+      const p = prompt.toLowerCase();
+      if (p.includes("capital") && p.includes("france")) {
+        return { words: ["Paris", "London", "Lyon", "the", "not", "a", "beautiful"], logits: [5.2, 0.8, 1.9, 0.4, -1.8, 0.1, 0.7] };
+      }
+      if (p.includes("dragon") || p.includes("flew")) {
+        return { words: ["over", "through", "above", "the", "sky", "mountain", "quietly"], logits: [3.1, 2.4, 1.8, 0.6, -0.9, 1.1, 0.3] };
+      }
+      if (p.includes("once upon")) {
+        return { words: ["a", "the", "time", "forest", "kingdom", "brave", "little"], logits: [2.8, 1.9, 2.2, 1.4, 0.9, 0.5, 1.1] };
+      }
+      // default
+      return { words: mathWords, logits: mathLogits };
+    }
+
+    function softmax(logits, temperature) {
+      const scaled = logits.map(l => l / temperature);
+      const max = Math.max(...scaled);
+      const exps = scaled.map(l => Math.exp(l - max));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      return exps.map(e => e / sum);
+    }
+
+    function updateMathDistribution() {
+      const prompt = document.getElementById('math-prompt').value || "hello";
+      const temp = parseFloat(document.getElementById('math-temp').value);
+      document.getElementById('temp-value').textContent = temp.toFixed(2);
+
+      const { words, logits } = getPromptContext(prompt);
+
+      const probs = softmax(logits, temp);
+
+      // Draw logits canvas
+      drawLogitsCanvas(words, logits);
+      // Draw probabilities canvas (the important one)
+      drawProbsCanvas(words, probs);
+
+      // Update the live math example
+      const sumProb = probs.reduce((a,b)=>a+b,0).toFixed(6);
+      document.getElementById('prob-sum').textContent = `Sum of all probabilities = ${sumProb}`;
+
+      // Show one example calculation
+      const exIdx = 0;
+      const ex = `For "${words[exIdx]}": exp(${logits[exIdx].toFixed(1)} / ${temp.toFixed(2)}) = ${Math.exp(logits[exIdx]/temp).toFixed(3)} → probability = ${(probs[exIdx]*100).toFixed(1)}%`;
+      document.getElementById('math-example').textContent = ex;
+    }
+
+    function drawLogitsCanvas(words, logits) {
+      const canvas = document.getElementById('logits-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+
+      const maxLogit = Math.max(...logits.map(Math.abs)) || 1;
+      const barHeight = 17;
+      const gap = 7;
+      const startY = 22;
+
+      words.forEach((word, i) => {
+        const y = startY + i * (barHeight + gap);
+        const logit = logits[i];
+        const barWidth = Math.max(4, (logit / (maxLogit * 1.1)) * 260);
+
+        // bar
+        ctx.fillStyle = logit >= 0 ? '#cdbe78' : '#f87171';
+        ctx.fillRect(130, y, barWidth, barHeight);
+
+        // label
+        ctx.fillStyle = '#222';
+        ctx.font = '13px monospace';
+        ctx.fillText(word, 8, y + 13);
+
+        // value
+        ctx.fillStyle = '#555';
+        ctx.font = '11px monospace';
+        ctx.fillText(logit.toFixed(1), 135 + Math.abs(barWidth) + 6, y + 13);
+      });
+    }
+
+    function drawProbsCanvas(words, probs) {
+      const canvas = document.getElementById('probs-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+
+      const barHeight = 17;
+      const gap = 7;
+      const startY = 22;
+
+      words.forEach((word, i) => {
+        const y = startY + i * (barHeight + gap);
+        const p = probs[i];
+        const barWidth = p * 340;
+
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(130, y, barWidth, barHeight);
+
+        ctx.fillStyle = '#111';
+        ctx.font = '13px monospace';
+        ctx.fillText(word, 8, y + 13);
+
+        ctx.fillStyle = '#166534';
+        ctx.font = '12px monospace';
+        ctx.fillText((p * 100).toFixed(1) + '%', 135 + barWidth + 8, y + 13);
+      });
+    }
+
+    function sampleNextWordMath() {
+      const prompt = document.getElementById('math-prompt').value || "hello";
+      const temp = parseFloat(document.getElementById('math-temp').value);
+      const { words, logits } = getPromptContext(prompt);
+      const probs = softmax(logits, temp);
+
+      // Weighted random sampling using real probabilities
+      const r = Math.random();
+      let cum = 0;
+      let chosen = words[0];
+      let chosenProb = probs[0];
+
+      for (let i = 0; i < probs.length; i++) {
+        cum += probs[i];
+        if (r <= cum) {
+          chosen = words[i];
+          chosenProb = probs[i];
+          break;
+        }
+      }
+
+      const resultEl = document.getElementById('math-sample-result');
+      resultEl.innerHTML = `→ <span class="font-semibold text-2xl">${chosen}</span> <span class="text-sm text-emerald-500">(${ (chosenProb*100).toFixed(1) }% chance)</span>`;
+
+      // Nice little animation on the probability bars
+      const c = document.getElementById('probs-canvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = 'rgba(34,197,94,0.25)';
+        ctx.fillRect(0, 0, c.width, c.height);
+        setTimeout(() => updateMathDistribution(), 280);
+      }
+    }
+
+    // =====================================================
+    // LEVEL 2 — MATHEMATICAL BPE (Byte Pair Encoding)
+    // =====================================================
+    let bpeVocab = new Set();
+    let bpeMerges = []; // list of [a, b] pairs that were merged
+    let bpeSymbolToId = {};
+
+    function getBPECorpus() {
+      return document.getElementById('bpe-corpus').value.trim();
+    }
+
+    function recomputeBPE() {
+      // Reset and learn from scratch on current corpus
+      bpeMerges = [];
+      bpeVocab = new Set();
+      bpeSymbolToId = {};
+
+      const corpus = getBPECorpus();
+      if (!corpus) return;
+
+      // Start with characters as initial vocabulary
+      const allChars = new Set(corpus.replace(/\s/g, ''));
+      allChars.forEach(c => bpeVocab.add(c));
+
+      // Build initial symbols per word
+      const words = corpus.split(/\s+/);
+      let wordSymbols = words.map(w => w.split('')); // array of arrays
+
+      // Perform a fixed number of merges (or until no more pairs)
+      const desiredMerges = 18;
+      for (let m = 0; m < desiredMerges; m++) {
+        const pairCounts = new Map();
+        wordSymbols.forEach(symbols => {
+          for (let i = 0; i < symbols.length - 1; i++) {
+            const pair = symbols[i] + ' ' + symbols[i+1];
+            pairCounts.set(pair, (pairCounts.get(pair) || 0) + 1);
+          }
+        });
+
+        if (pairCounts.size === 0) break;
+
+        // Find most frequent pair
+        let bestPair = null, bestCount = -1;
+        pairCounts.forEach((count, pair) => {
+          if (count > bestCount) {
+            bestCount = count;
+            bestPair = pair;
+          }
+        });
+
+        if (!bestPair || bestCount < 2) break;
+
+        const [a, b] = bestPair.split(' ');
+        const newSymbol = a + b;
+
+        bpeMerges.push([a, b]);
+        bpeVocab.add(newSymbol);
+
+        // Apply merge to all words
+        wordSymbols = wordSymbols.map(symbols => {
+          const newSyms = [];
+          let i = 0;
+          while (i < symbols.length) {
+            if (i < symbols.length - 1 && symbols[i] === a && symbols[i+1] === b) {
+              newSyms.push(newSymbol);
+              i += 2;
+            } else {
+              newSyms.push(symbols[i]);
+              i++;
+            }
+          }
+          return newSyms;
+        });
+      }
+
+      // Assign stable IDs
+      let id = 0;
+      const sortedVocab = Array.from(bpeVocab).sort((x,y) => x.length - y.length || x.localeCompare(y));
+      sortedVocab.forEach(sym => {
+        bpeSymbolToId[sym] = id++;
+      });
+
+      updateBPEVisualization();
+    }
+
+    function performNextBPEMerge() {
+      // Force one more merge on current state (educational)
+      recomputeBPE(); // re-learn everything (simpler & correct for toy demo)
+      // In a real system we would continue from current merges, but for learning this is clearer
+      updateBPEVisualization();
+    }
+
+    function updateBPEVisualization() {
+      const testWord = (document.getElementById('bpe-test-word').value || "impossible").trim();
+      if (!testWord) return;
+
+      // Tokenize the test word using current merges (greedy longest match)
+      const tokens = tokenizeWithCurrentBPE(testWord);
+
+      // Render token stream (beautiful colored chips)
+      const stream = document.getElementById('bpe-token-stream');
+      stream.innerHTML = '';
+      tokens.forEach((tok, idx) => {
+        const chip = document.createElement('span');
+        chip.className = `px-3 py-1 rounded-full text-sm font-mono border ${idx % 2 === 0 ? 'bg-primary/10 border-primary/30' : 'bg-white border-zinc-200'}`;
+        chip.textContent = tok;
+        stream.appendChild(chip);
+      });
+
+      // Integer IDs
+      const idsEl = document.getElementById('bpe-ids');
+      const ids = tokens.map(t => bpeSymbolToId[t] ?? '?');
+      idsEl.textContent = ids.join('  ·  ');
+
+      // Update vocabulary display
+      renderBPEVocabAndPairs();
+    }
+
+    function tokenizeWithCurrentBPE(text) {
+      // Very simple but effective: repeatedly apply learned merges (longest first)
+      let symbols = text.split('');
+
+      for (const [a, b] of bpeMerges) {
+        const merged = a + b;
+        let i = 0;
+        const newSyms = [];
+        while (i < symbols.length) {
+          if (i < symbols.length - 1 && symbols[i] === a && symbols[i+1] === b) {
+            newSyms.push(merged);
+            i += 2;
+          } else {
+            newSyms.push(symbols[i]);
+            i++;
+          }
+        }
+        symbols = newSyms;
+      }
+      return symbols;
+    }
+
+    function renderBPEVocabAndPairs() {
+      // Vocab chips
+      const vocabEl = document.getElementById('bpe-vocab');
+      vocabEl.innerHTML = '';
+      const sorted = Array.from(bpeVocab).sort((a,b) => b.length - a.length || a.localeCompare(b)).slice(0, 22);
+      sorted.forEach(sym => {
+        const chip = document.createElement('span');
+        chip.className = 'px-2.5 py-0.5 text-xs rounded-full border bg-white border-zinc-200 font-mono';
+        chip.textContent = sym;
+        vocabEl.appendChild(chip);
+      });
+
+      // Pair frequencies (recompute for display)
+      const corpus = getBPECorpus();
+      const words = corpus.split(/\s+/);
+      let symbols = words.map(w => w.split(''));
+
+      // Apply all current merges
+      for (const [a, b] of bpeMerges) {
+        symbols = symbols.map(syms => {
+          const out = [];
+          let i=0;
+          while(i<syms.length){
+            if(i<syms.length-1 && syms[i]===a && syms[i+1]===b){ out.push(a+b); i+=2; }
+            else { out.push(syms[i]); i++; }
+          }
+          return out;
+        });
+      }
+
+      const pairCount = new Map();
+      symbols.forEach(syms => {
+        for(let i=0; i<syms.length-1; i++){
+          const p = syms[i] + ' ' + syms[i+1];
+          pairCount.set(p, (pairCount.get(p)||0) + 1);
+        }
+      });
+
+      const pairsEl = document.getElementById('bpe-pairs');
+      pairsEl.innerHTML = '';
+      const sortedPairs = Array.from(pairCount.entries()).sort((a,b)=>b[1]-a[1]).slice(0,12);
+      sortedPairs.forEach(([pair, count]) => {
+        const div = document.createElement('div');
+        div.className = 'flex justify-between py-0.5 border-b border-zinc-100 last:border-none';
+        div.innerHTML = `<span>${pair}</span><span class="font-semibold text-primary">${count}</span>`;
+        pairsEl.appendChild(div);
+      });
+    }
+
+    function resetBPECorpus() {
+      document.getElementById('bpe-corpus').value = `the cat sat on the mat
+the dog ran in the park
+a cat and a dog
+the mat was warm`;
+      recomputeBPE();
+    }
+
+    function initBPELevel() {
+      const corpusArea = document.getElementById('bpe-corpus');
+      const testInput = document.getElementById('bpe-test-word');
+
+      if (corpusArea) corpusArea.addEventListener('input', recomputeBPE);
+      if (testInput) testInput.addEventListener('input', updateBPEVisualization);
+
+      // Initial state
+      setTimeout(() => {
+        if (corpusArea) recomputeBPE();
+      }, 120);
+    }
+
+    // =====================================================
+    // LEVEL 2 — Language Smasher (physical breaking)
+    // =====================================================
+    let smashParticles = [];
+
+    function smashLanguage() {
+      const input = document.getElementById('smash-input').value || "magic";
+      const canvas = document.getElementById('smash-canvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      smashParticles = [];
+
+      const pieces = [];
+      // toy BPE-ish split
+      if (input.length > 5) {
+        pieces.push(input.slice(0, Math.floor(input.length/2)));
+        pieces.push(input.slice(Math.floor(input.length/2)));
+      } else {
+        pieces.push(...input.split(''));
+      }
+
+      pieces.forEach((piece, idx) => {
+        for (let k = 0; k < 7; k++) {
+          smashParticles.push({
+            x: w * .5 + (idx - pieces.length/2) * 38,
+            y: h * .4,
+            vx: (Math.random() - .5) * 3.5 + (idx - pieces.length/2) * .8,
+            vy: Math.random() * -2.5 - 1,
+            life: 58 + Math.random() * 40,
+            text: piece,
+            size: 13 + Math.random() * 6
+          });
+        }
+      });
+
+      function animate() {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+
+        let alive = false;
+        smashParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12; // gravity
+          p.life -= 1;
+          if (p.life > 0) alive = true;
+
+          ctx.fillStyle = `rgba(17,17,17,${Math.max(0.2, p.life/70)})`;
+          ctx.font = `${p.size}px monospace`;
+          ctx.fillText(p.text, p.x, p.y);
+        });
+
+        if (alive) requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // =====================================================
+    // LEVEL 3 — The Constellation (rich draggable embeddings)
+    // =====================================================
+    const stars = [
+      {id:'king', x:720, y:140, vec:[4.2,1.8]}, {id:'queen', x:680, y:310, vec:[3.6,2.7]},
+      {id:'man', x:420, y:110, vec:[1.6,0.9]}, {id:'woman', x:390, y:290, vec:[1.4,2.1]},
+      {id:'paris', x:210, y:180, vec:[-1.8,1.1]}, {id:'france', x:140, y:260, vec:[-2.4,0.6]},
+      {id:'italy', x:90, y:340, vec:[-2.9,0.2]}, {id:'rome', x:160, y:410, vec:[-2.1,1.6]},
+      {id:'apple', x:820, y:380, vec:[3.1,-2.2]}, {id:'banana', x:890, y:440, vec:[2.6,-1.6]}
+    ];
+    let draggingStar = null;
+    let hoveredStar = null;
+    let currentPointerId = null;
+
+    function drawConstellation(highlight = null, result = null) {
+      const canvas = document.getElementById('constellation-canvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, w, h);
+
+      // faint constellation lines
+      ctx.strokeStyle = 'rgba(205,190,120,0.08)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i+1; j < stars.length; j++) {
+          const d = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
+          if (d < 280) {
+            ctx.beginPath();
+            ctx.moveTo(stars[i].x, stars[i].y);
+            ctx.lineTo(stars[j].x, stars[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // stars
+      stars.forEach(s => {
+        const isHL = highlight && highlight.includes(s.id);
+        const isBeingDragged = draggingStar && draggingStar.id === s.id;
+        const isHovered = !isBeingDragged && hoveredStar && hoveredStar.id === s.id;
+
+        if (isBeingDragged) {
+          // Very strong feedback while actively dragging
+          ctx.strokeStyle = '#22c55e';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 16, 0, Math.PI*2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 10, 0, Math.PI*2);
+          ctx.fill();
+        } else if (isHovered) {
+          // Nice preview glow so user knows "I can grab this"
+          ctx.strokeStyle = 'rgba(205,190,120,0.9)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 13, 0, Math.PI*2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#f4f4f5';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 7.5, 0, Math.PI*2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = isHL ? '#cdbe78' : '#f4f4f5';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, isHL ? 9 : 6.5, 0, Math.PI*2);
+          ctx.fill();
+        }
+
+        const labelColor = isBeingDragged ? '#22c55e' : (isHovered ? '#cdbe78' : (isHL ? '#cdbe78' : '#a1a1aa'));
+        ctx.fillStyle = labelColor;
+        ctx.font = (isBeingDragged || isHovered) ? 'bold 14px monospace' : '13px monospace';
+        ctx.fillText(s.id, s.x + 15, s.y + 4);
+      });
+
+      if (result) {
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.arc(result.x, result.y, 8, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = '#22c55e';
+        ctx.fillText(result.label, result.x + 12, result.y + 4);
+      }
+    }
+
+    function initConstellation() {
+      const canvas = document.getElementById('constellation-canvas');
+      if (!canvas) return;
+
+      // Prevent any previous listeners from interfering (in case of dev re-runs)
+      canvas.replaceWith(canvas.cloneNode(true));
+      const freshCanvas = document.getElementById('constellation-canvas');
+
+      drawConstellation();
+
+      const GRAB_RADIUS = 42; // Very generous — easy to grab even if you miss a bit
+
+      // === NEW BULLETPROOF DRAGGING USING POINTER EVENTS + CAPTURE ===
+      // This is the reliable professional way (same technique used by Figma, Miro, etc.)
+
+      freshCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+
+        const rect = freshCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        // Find closest star within generous radius
+        let closest = null;
+        let closestDist = Infinity;
+
+        stars.forEach(star => {
+          const d = Math.hypot(star.x - px, star.y - py);
+          if (d < closestDist && d < GRAB_RADIUS) {
+            closestDist = d;
+            closest = star;
+          }
+        });
+
+        if (closest) {
+          draggingStar = closest;
+          currentPointerId = e.pointerId;
+
+          // This is the key line that makes dragging NEVER fail:
+          // Once captured, pointermove and pointerup will keep firing on this canvas
+          // even if the mouse/finger leaves the canvas area.
+          freshCanvas.setPointerCapture(e.pointerId);
+
+          // Immediate visual response
+          drawConstellation();
+        }
+      });
+
+      freshCanvas.addEventListener('pointermove', (e) => {
+        const rect = freshCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (draggingStar && e.pointerId === currentPointerId) {
+          // We are actively dragging — move the star
+          draggingStar.x = px;
+          draggingStar.y = py;
+          drawConstellation();
+        } else {
+          // Not dragging — show hover preview so user knows what is grab-able
+          let near = null;
+          let nearDist = Infinity;
+
+          stars.forEach(star => {
+            const d = Math.hypot(star.x - px, star.y - py);
+            if (d < nearDist && d < GRAB_RADIUS) {
+              nearDist = d;
+              near = star;
+            }
+          });
+
+          if (near !== hoveredStar) {
+            hoveredStar = near;
+            drawConstellation();
+          }
+        }
+      });
+
+      const endDrag = (e) => {
+        if (draggingStar && e.pointerId === currentPointerId) {
+          try {
+            freshCanvas.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+
+          draggingStar = null;
+          currentPointerId = null;
+          hoveredStar = null;
+          drawConstellation();
+        }
+      };
+
+      freshCanvas.addEventListener('pointerup', endDrag);
+      freshCanvas.addEventListener('pointercancel', endDrag);
+
+      // Make cursor change to grabbing when hovering a star (even better feedback)
+      freshCanvas.addEventListener('pointermove', (e) => {
+        const rect = freshCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        const isOverStar = stars.some(s => Math.hypot(s.x - px, s.y - py) < GRAB_RADIUS);
+
+        freshCanvas.style.cursor = (draggingStar || isOverStar) ? 'grabbing' : 'grab';
+      });
+
+      // Initial cursor
+      freshCanvas.style.cursor = 'grab';
+    }
+
+    function doAnalogy(a, b, c) {
+      draggingStar = null;
+      hoveredStar = null;
+      currentPointerId = null;
+      const wa = stars.find(s => s.id === a);
+      const wb = stars.find(s => s.id === b);
+      const wc = stars.find(s => s.id === c);
+      if (!wa || !wb || !wc) return;
+
+      const rx = wa.vec[0] - wb.vec[0] + wc.vec[0];
+      const ry = wa.vec[1] - wb.vec[1] + wc.vec[1];
+
+      let closest = null, minD = Infinity;
+      stars.forEach(s => {
+        const d = Math.hypot(s.vec[0] - rx, s.vec[1] - ry);
+        if (d < minD) { minD = d; closest = s; }
+      });
+
+      const resultPos = { x: closest.x + (Math.random()-0.5)*26, y: closest.y + (Math.random()-0.5)*26, label: closest.id + ' ≈ result' };
+
+      drawConstellation([a,b,c], resultPos);
+      document.getElementById('analogy-result').innerHTML = 
+        `${a} − ${b} + ${c} ≈ <strong>${closest.id}</strong>`;
+
+      // Show the actual numbers
+      const mathEl = document.getElementById('vector-math-display');
+      if (mathEl) {
+        mathEl.innerHTML = `
+          ${a} = [${wa.vec.map(v=>v.toFixed(1)).join(', ')}]  −  ${b} = [${wb.vec.map(v=>v.toFixed(1)).join(', ')}]  +  ${c} = [${wc.vec.map(v=>v.toFixed(1)).join(', ')}]<br>
+          <span class="text-emerald-600 font-semibold">Result vector ≈ [${rx.toFixed(2)}, ${ry.toFixed(2)}] → closest to ${closest.id}</span>
+        `;
+      }
+
+      setTimeout(() => drawConstellation(), 2600);
+    }
+
+    function resetConstellation() {
+      draggingStar = null;
+      hoveredStar = null;
+      currentPointerId = null;
+      // reset to nice positions
+      stars[0].x=720; stars[0].y=140;
+      stars[1].x=680; stars[1].y=310;
+      stars[2].x=420; stars[2].y=110;
+      stars[3].x=390; stars[3].y=290;
+      stars[4].x=210; stars[4].y=180;
+      stars[5].x=140; stars[5].y=260;
+      stars[6].x=90;  stars[6].y=340;
+      stars[7].x=160; stars[7].y=410;
+      stars[8].x=820; stars[8].y=380;
+      stars[9].x=890; stars[9].y=440;
+      drawConstellation();
+      document.getElementById('analogy-result').innerHTML = '';
+    }
+
+    // =====================================================
+    // LEVEL 4 — FULL MATHEMATICAL ATTENTION LAB
+    // =====================================================
+    let attnTokens = [];
+    let attnQ = [], attnK = [], attnV = []; // arrays of small vectors (4D)
+
+    function randVec(dim = 4) {
+      return Array.from({length: dim}, () => (Math.random() - 0.5) * 2.4);
+    }
+
+    function dot(a, b) {
+      return a.reduce((s, v, i) => s + v * b[i], 0);
+    }
+
+    function updateFullAttentionMath() {
+      const input = document.getElementById('attention-input').value.trim() || "cat sat";
+      attnTokens = input.toLowerCase().split(/\s+/).slice(0, 8);
+
+      // Initialize vectors if needed (stable per token until randomized)
+      if (attnQ.length !== attnTokens.length) {
+        attnQ = attnTokens.map(() => randVec());
+        attnK = attnTokens.map(() => randVec());
+        attnV = attnTokens.map(() => randVec());
+      }
+
+      const temp = parseFloat(document.getElementById('attn-temp').value);
+      document.getElementById('attn-temp-val').textContent = temp.toFixed(1);
+
+      renderQKVTable();
+      computeAndRenderAttention(temp);
+    }
+
+    function randomizeAttentionVectors() {
+      attnQ = attnTokens.map(() => randVec());
+      attnK = attnTokens.map(() => randVec());
+      attnV = attnTokens.map(() => randVec());
+      const temp = parseFloat(document.getElementById('attn-temp').value);
+      renderQKVTable();
+      computeAndRenderAttention(temp);
+      showAttentionInsight("Vectors randomized — the alignments between tokens just changed dramatically.");
+    }
+
+    function renderQKVTable() {
+      const el = document.getElementById('qkv-table');
+      if (!el) return;
+
+      let html = '<table class="w-full text-[10px]"><tr><th class="text-left pr-2 text-white/50">Token</th><th>Q</th><th>K</th><th>V</th></tr>';
+      attnTokens.forEach((tok, i) => {
+        const q = attnQ[i].map(v => v.toFixed(1)).join(',');
+        const k = attnK[i].map(v => v.toFixed(1)).join(',');
+        const v = attnV[i].map(v => v.toFixed(1)).join(',');
+        html += `<tr><td class="pr-3 py-0.5 text-emerald-400">${tok}</td><td class="py-0.5">[${q}]</td><td class="py-0.5">[${k}]</td><td class="py-0.5">[${v}]</td></tr>`;
+      });
+      html += '</table>';
+      el.innerHTML = html;
+    }
+
+    function computeAndRenderAttention(temp) {
+      const N = attnTokens.length;
+      const d = 4;
+
+      // 1. QKᵀ
+      const scores = [];
+      for (let i=0; i<N; i++) {
+        scores[i] = [];
+        for (let j=0; j<N; j++) {
+          scores[i][j] = dot(attnQ[i], attnK[j]);
+        }
+      }
+
+      // 2. Scaled
+      const scaled = scores.map(row => row.map(s => s / Math.sqrt(d)));
+
+      // 3. Softmax per row
+      const weights = scaled.map(row => {
+        const max = Math.max(...row);
+        const exps = row.map(x => Math.exp((x - max) / temp));
+        const sum = exps.reduce((a,b)=>a+b,0);
+        return exps.map(e => e / sum);
+      });
+
+      // 4. Output = weights @ V
+      const outputs = [];
+      for (let i=0; i<N; i++) {
+        const out = new Array(d).fill(0);
+        for (let j=0; j<N; j++) {
+          for (let dim=0; dim<d; dim++) {
+            out[dim] += weights[i][j] * attnV[j][dim];
+          }
+        }
+        outputs.push(out);
+      }
+
+      // Render matrices
+      renderMatrix('qk-matrix', scores, 'QKᵀ');
+      renderMatrix('scaled-matrix', scaled, 'Scaled (÷√4)');
+      renderMatrix('softmax-weights', weights, 'Attention weights (after softmax)');
+      renderMatrix('attention-output', outputs, 'Final output vectors');
+
+      // Update beautiful visual canvas (summary)
+      drawAttentionVisualSummary(attnTokens, weights);
+
+      // Insight
+      showAttentionInsightFromWeights(attnTokens, weights);
+    }
+
+    function renderMatrix(id, matrix, label) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const N = matrix.length;
+      let html = `<div class="text-[10px] text-white/50 mb-1">${label}</div><div class="grid" style="grid-template-columns: repeat(${N}, minmax(0,1fr)); gap:1px;">`;
+
+      for (let i=0; i<N; i++) {
+        for (let j=0; j<N; j++) {
+          const val = matrix[i][j];
+          const intensity = Math.min(1, Math.abs(val) / 2);
+          const bg = val > 0 ? `rgba(205,190,120,${0.15 + intensity*0.65})` : `rgba(248,113,113,${0.15 + intensity*0.55})`;
+          html += `<div class="text-center py-1 rounded text-[10px]" style="background:${bg}">${val.toFixed(2)}</div>`;
+        }
+      }
+      html += '</div>';
+      el.innerHTML = html;
+    }
+
+    function drawAttentionVisualSummary(tokens, weights) {
+      const canvas = document.getElementById('attention-web');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const N = tokens.length;
+
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, w, h);
+
+      const positions = tokens.map((_, i) => {
+        const angle = (i / N) * Math.PI * 2 - Math.PI / 2;
+        return { x: w/2 + Math.cos(angle) * 92, y: h/2 + Math.sin(angle) * 72 };
+      });
+
+      // Draw weighted connections
+      for (let i=0; i<N; i++) {
+        for (let j=0; j<N; j++) {
+          const strength = weights[i][j];
+          if (strength < 0.08) continue;
+          ctx.strokeStyle = `rgba(205,190,120,${strength * 0.95})`;
+          ctx.lineWidth = 1 + strength * 4;
+          ctx.beginPath();
+          ctx.moveTo(positions[i].x, positions[i].y);
+          ctx.quadraticCurveTo(w/2, h/2, positions[j].x, positions[j].y);
+          ctx.stroke();
+        }
+      }
+
+      // Nodes
+      positions.forEach((p, i) => {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5.5, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = '#cdbe78';
+        ctx.font = '11px monospace';
+        ctx.fillText(tokens[i], p.x + 9, p.y + 3);
+      });
+    }
+
+    function showAttentionInsightFromWeights(tokens, weights) {
+      const el = document.getElementById('attention-insight');
+      if (!el || !tokens.length) return;
+
+      // Find strongest attention from first token
+      let maxJ = 0, maxW = 0;
+      weights[0].forEach((w, j) => { if (w > maxW) { maxW = w; maxJ = j; } });
+
+      el.innerHTML = `
+        <span class="text-primary">“${tokens[0]}”</span> is paying <span class="text-primary font-semibold">${(maxW*100).toFixed(0)}%</span> of its attention to <span class="text-primary">“${tokens[maxJ]}”</span>.<br>
+        This happened because their Query and Key vectors aligned strongly in the 4-dimensional space.
+      `;
+    }
+
+    function showAttentionInsight(text) {
+      const el = document.getElementById('attention-insight');
+      if (el) el.textContent = text;
+    }
+
+    // =====================================================
+    // LEVEL 5 — The Possibility Field (beautiful generative)
+    // =====================================================
+    let fieldParticles = [];
+
+    function updatePossibilityField() {
+      const canvas = document.getElementById('possibility-field');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const temp = parseFloat(document.getElementById('field-temp').value);
+
+      ctx.fillStyle = '#F8F7F4';
+      ctx.fillRect(0, 0, w, h);
+
+      // beautiful flowing field
+      fieldParticles = [];
+      const words = ['Paris', 'London', 'the', 'not', 'Lyon', 'a', 'dream'];
+      const baseProbs = [0.68, 0.09, 0.07, 0.03, 0.11, 0.015, 0.005];
+
+      // temperature warps the probabilities
+      const warped = baseProbs.map(p => Math.pow(p, 1/temp));
+      const sum = warped.reduce((a,b)=>a+b,0);
+      const probs = warped.map(p => p/sum);
+
+      probs.forEach((p, i) => {
+        const y = 80 + i * 34;
+        const width = p * 620;
+
+        ctx.fillStyle = `rgba(205,190,120,${0.15 + p * 0.75})`;
+        ctx.fillRect(120, y - 8, width, 17);
+
+        ctx.fillStyle = '#111';
+        ctx.font = '15px monospace';
+        ctx.fillText(words[i], 22, y + 4);
+
+        ctx.fillStyle = '#666';
+        ctx.font = '11px monospace';
+        ctx.fillText((p*100).toFixed(0) + '%', 760, y + 4);
+      });
+    }
+
+    function growNextInField() {
+      const canvas = document.getElementById('possibility-field');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const temp = parseFloat(document.getElementById('field-temp').value);
+
+      // simple roulette
+      const words = ['Paris', 'London', 'the', 'not', 'Lyon', 'a', 'dream'];
+      const baseProbs = [0.68, 0.09, 0.07, 0.03, 0.11, 0.015, 0.005];
+      const warped = baseProbs.map(p => Math.pow(p, 1/temp));
+      const sum = warped.reduce((a,b)=>a+b,0);
+      const probs = warped.map(p => p/sum);
+
+      const r = Math.random();
+      let cum = 0, chosen = words[0];
+      for (let i = 0; i < probs.length; i++) {
+        cum += probs[i];
+        if (r <= cum) { chosen = words[i]; break; }
+      }
+
+      const output = document.getElementById('field-output');
+      output.textContent = (output.textContent || '') + ' ' + chosen;
+
+      // beautiful growth animation
+      ctx.strokeStyle = '#cdbe78';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          ctx.beginPath();
+          ctx.arc(180 + Math.random()*420, 120 + Math.random()*110, 2 + i*1.5, 0, Math.PI*2);
+          ctx.stroke();
+        }, i * 60);
+      }
+    }
+
+    // =====================================================
+    // LEVEL 6 — The Learning Garden (living training)
+    // =====================================================
+    let gardenLoss = 2.84;
+    let gardenStep = 0;
+
+    function drawLearningGarden() {
+      const canvas = document.getElementById('learning-garden');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+
+      // beautiful loss curve + particles
+      ctx.strokeStyle = '#cdbe78';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let x = 40; x < w - 40; x += 6) {
+        const y = h - 80 - Math.sin(x * 0.014 + gardenStep * 0.03) * (28 - gardenLoss * 6) - (gardenLoss - 0.3) * 18;
+        if (x === 40) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // glowing learning particles
+      for (let i = 0; i < 26; i++) {
+        const px = 60 + Math.random() * (w - 120);
+        const py = h - 120 - Math.random() * (120 - gardenLoss * 22);
+        ctx.fillStyle = `rgba(205,190,120,${0.3 + Math.random() * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8 + Math.random() * 1.4, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      document.getElementById('garden-loss').textContent = 'LOSS: ' + gardenLoss.toFixed(2);
+    }
+
+    function feedTheCreature() {
+      // every time we feed it, loss drops a little and the garden updates
+      gardenLoss = Math.max(0.21, gardenLoss - 0.19 + (Math.random() - 0.5) * 0.07);
+      gardenStep += 1;
+      drawLearningGarden();
+
+      // nice visual burst
+      const canvas = document.getElementById('learning-garden');
+      const ctx = canvas.getContext('2d');
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(120 + Math.random()*700, 80 + Math.random()*220, 2.5, 0, Math.PI*2);
+          ctx.fill();
+        }, i * 9);
+      }
+    }
+
+    function initLearningGarden() {
+      setInterval(() => {
+        if (Math.random() < 0.2) {
+          gardenLoss = Math.max(0.19, gardenLoss - 0.006);
+          drawLearningGarden();
+        }
+      }, 1400);
+      drawLearningGarden();
+    }
+
+    // =====================================================
+    // LEVEL 7 — THE LIVING TRANSFORMER (deepest graphical core)
+    // =====================================================
+    let transformerState = { step: 0, tokens: ['the','cat','sat','on','the'] };
+
+    function drawTransformerFlow(phase = 0) {
+      const canvas = document.getElementById('transformer-flow');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, w, h);
+
+      const tokens = transformerState.tokens;
+      const N = tokens.length;
+
+      // 1. Input tokens at top
+      const startY = 58;
+      tokens.forEach((tok, i) => {
+        const x = 110 + i * 170;
+        ctx.fillStyle = phase > 0 ? '#cdbe78' : '#3f3f46';
+        ctx.fillRect(x - 42, startY - 18, 84, 36);
+        ctx.fillStyle = '#111';
+        ctx.font = '14px monospace';
+        ctx.fillText(tok, x - 28, startY + 6);
+      });
+
+      // 2. Embedding arrows down
+      ctx.strokeStyle = 'rgba(205,190,120,0.6)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < N; i++) {
+        const x = 110 + i * 170;
+        ctx.beginPath();
+        ctx.moveTo(x, startY + 22);
+        ctx.lineTo(x, 138);
+        ctx.stroke();
+      }
+
+      // 3. Attention block — beautiful flowing beams
+      const attY = 168;
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(60, attY - 28, w - 120, 110);
+
+      ctx.fillStyle = '#cdbe78';
+      ctx.font = '11px monospace';
+      ctx.fillText('ATTENTION — EVERY TOKEN LOOKING AT EVERY OTHER', 80, attY - 8);
+
+      // animated attention arcs
+      const t = Date.now() / 380;
+      for (let i = 0; i < N; i++) {
+        for (let j = 0; j < N; j++) {
+          const alpha = 0.15 + Math.sin(t + i * 0.7 + j * 1.1) * 0.22;
+          if (alpha < 0.1) continue;
+
+          const x1 = 110 + i * 170;
+          const x2 = 110 + j * 170;
+          ctx.strokeStyle = `rgba(205,190,120,${alpha})`;
+          ctx.lineWidth = 0.8 + Math.sin(t * 1.3 + i) * 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x1, attY + 12);
+          ctx.quadraticCurveTo((x1 + x2) / 2, attY + 48 + Math.sin(t + i + j) * 14, x2, attY + 12);
+          ctx.stroke();
+        }
+      }
+
+      // 4. Feed-forward block
+      const ffY = 312;
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(60, ffY - 24, w - 120, 78);
+      ctx.fillStyle = '#cdbe78';
+      ctx.fillText('FEED-FORWARD — EACH POSITION DREAMS DEEPER', 80, ffY - 6);
+
+      // vertical light pulses
+      const pulse = (Math.sin(Date.now() / 240) + 1) / 2;
+      for (let i = 0; i < N; i++) {
+        const x = 110 + i * 170;
+        ctx.fillStyle = `rgba(205,190,120,${0.2 + pulse * 0.5})`;
+        ctx.fillRect(x - 2, ffY + 8, 4, 28 + pulse * 14);
+      }
+
+      // 5. Final river of probability at bottom
+      const probY = 428;
+      ctx.fillStyle = '#111';
+      ctx.fillRect(60, probY - 12, w - 120, 52);
+      ctx.fillStyle = '#cdbe78';
+      ctx.font = '11px monospace';
+      ctx.fillText('NEXT TOKEN PROBABILITY RIVER', 80, probY + 6);
+
+      // flowing bars
+      for (let i = 0; i < 7; i++) {
+        const bw = 60 + Math.sin(Date.now() / 300 + i * 1.6) * 28;
+        ctx.fillStyle = `rgba(205,190,120,${0.4 + Math.random() * 0.3})`;
+        ctx.fillRect(90 + i * 128, probY + 14, bw, 14);
+      }
+    }
+
+    function stepTransformer() {
+      transformerState.step++;
+      // occasionally evolve the sentence to show it's thinking
+      if (transformerState.step % 3 === 0 && transformerState.tokens.length < 8) {
+        transformerState.tokens.push(['quietly','under','a','silver'][Math.floor(Math.random()*4)]);
+      }
+      drawTransformerFlow(1);
+      setTimeout(() => drawTransformerFlow(0), 620);
+    }
+
+    function runFullThought() {
+      let i = 0;
+      const interval = setInterval(() => {
+        stepTransformer();
+        i++;
+        if (i > 5) clearInterval(interval);
+      }, 240);
+    }
+
+    function initTransformer() {
+      const canvas = document.getElementById('transformer-flow');
+      if (!canvas) return;
+
+      drawTransformerFlow(0);
+
+      // gentle continuous breathing
+      setInterval(() => {
+        drawTransformerFlow(0);
+      }, 1400);
+    }
+
+    // =====================================================
+    // BOOTSTRAP EVERYTHING
+    // =====================================================
+    function bootstrapLLMExperience() {
+      initOracle();
+
+      // Level 1 — Mathematical Probability Foundation
+      setTimeout(() => {
+        const promptInput = document.getElementById('math-prompt');
+        const tempSlider = document.getElementById('math-temp');
+        if (promptInput) {
+          promptInput.addEventListener('input', updateMathDistribution);
+        }
+        if (tempSlider) {
+          tempSlider.addEventListener('input', updateMathDistribution);
+        }
+        updateMathDistribution(); // initial render
+      }, 80);
+
+      // Level 2 — Mathematical BPE
+      setTimeout(() => {
+        initBPELevel();
+      }, 140);
+
+      // Level 3
+      setTimeout(() => {
+        initConstellation();
+      }, 200);
+
+      // Level 4 — Full Mathematical Attention
+      setTimeout(() => {
+        const attIn = document.getElementById('attention-input');
+        if (attIn) {
+          attIn.addEventListener('input', updateFullAttentionMath);
+        }
+        const tempSlider = document.getElementById('attn-temp');
+        if (tempSlider) tempSlider.addEventListener('input', updateFullAttentionMath);
+
+        // Initial render
+        updateFullAttentionMath();
+      }, 280);
+
+      // Level 5
+      setTimeout(() => {
+        const f = document.getElementById('possibility-field');
+        if (f) f.addEventListener('click', growNextInField);
+        updatePossibilityField();
+      }, 320);
+
+      // Level 6
+      setTimeout(() => {
+        initLearningGarden();
+      }, 380);
+
+      // Level 7
+      setTimeout(() => {
+        initTransformer();
+      }, 440);
+
+      console.log('%c[LLM Journey] Fully graphical, progressive, never-boring experience ready.', 'color:#666');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapLLMExperience);
+    } else {
+      bootstrapLLMExperience();
+    }
+  </script>
+</Layout>

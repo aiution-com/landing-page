@@ -2,224 +2,168 @@
 import Layout from "../layouts/Layout.astro";
 import Container from "../components/Container.astro";
 
-const riskItems = [
-  "An analyst pastes deal terms into ChatGPT to speed up a summary. Nobody knows it happened.",
-  "You have an AI policy. Half your team has individual ChatGPT subscriptions they expense through a different line item.",
-  "One engagement spans three jurisdictions. Your AI vendor's data residency policy doesn't.",
-  "The model that helped draft the client deck — do you know where its context window went?",
+const blindSpots = [
+  "AI tools enter workflows through individual teams long before governance catches up.",
+  "Prompt quality gets attention, but permissions, auditability, and failure handling do not.",
+  "Vendors get approved before anyone defines data boundaries, review controls, or fallback paths.",
+  "Agent demos look capable until reliability, escalation, and production ownership are tested.",
 ];
 
-const services = [
+const focusAreas = [
   {
-    title: "Custom Secure AI Development",
-    description: "Bespoke AI tools for research, diligence, knowledge management, and document workflows with security designed in from day one.",
-    icon: "M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z",
+    title: "Governance and compliance operations",
+    description: "Controls, readiness assessments, and ongoing compliance for teams adopting AI in live operations.",
   },
   {
-    title: "AI Security & Governance Assessment",
-    description: "A structured audit of current AI usage, leakage risks, policies, controls, and practical governance gaps.",
-    icon: "M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z",
+    title: "Rollout and team enablement",
+    description: "Training, workflow adoption, and structured implementation for internal teams.",
   },
   {
-    title: "Managed Secure AI Services",
-    description: "Vetted AI capabilities delivered through controlled access, monitoring, audit trails, and firm-specific usage rules.",
-    icon: "M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z",
+    title: "Agent reliability and security",
+    description: "Testing, hardening, and incident response for agentic systems moving toward production.",
   },
   {
-    title: "AI Talent-as-a-Service",
-    description: "Security-conscious AI engineers available for project delivery, architecture, MLOps, and hands-on implementation.",
-    icon: "M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z",
+    title: "Modernization and cost control",
+    description: "Legacy workflow upgrades, vendor evaluation, and waste reduction across AI programs.",
   },
 ];
-
 ---
 
-<Layout title="Aiution - Secure AI Solutions for Consulting Firms">
-  <main class="pb-20">
-
-    <!-- ─── HERO: Left-aligned headline, full-width product widget below ──── -->
-    <section class="bg-zinc-100">
-      <Container>
-        <div class="pt-16 pb-0">
-          <p class="inline-flex rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800">Built by people who've sat in those client meetings</p>
-          <h1 class="mt-5 max-w-4xl text-5xl font-medium leading-[1.05] text-zinc-900 md:text-6xl">Your teams are already using AI on client work. We help make sure it's safe.</h1>
-          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a class="inline-flex justify-center rounded-lg border border-zinc-900 bg-zinc-900 px-6 py-3.5 text-base text-white hover:bg-white hover:text-zinc-900" href="/contact">Book a 30-min security review</a>
-            <a class="inline-flex justify-center rounded-lg border border-zinc-300 bg-white px-6 py-3.5 text-base text-zinc-900 hover:border-zinc-900" href="/services">See what a governance assessment covers</a>
-          </div>
-        </div>
-        <!-- Wide product widget -->
-        <div class="mt-10 overflow-hidden rounded-t-lg border border-b-0 border-zinc-300 bg-white shadow-card">
-          <!-- Header bar -->
-          <div class="flex items-center justify-between border-b border-zinc-100 px-6 py-3.5">
-            <div class="flex items-center gap-3">
-              <p class="text-xs font-medium uppercase tracking-widest text-zinc-400">AI Security Layer</p>
-              <span class="h-1 w-1 rounded-full bg-zinc-300"></span>
-              <p class="text-sm font-medium text-zinc-800">Document review in progress</p>
-            </div>
-            <span class="flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700">
-              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-              Monitoring
-            </span>
-          </div>
-          <!-- Two-column body -->
-          <div class="grid divide-x divide-zinc-100 lg:grid-cols-2">
-            <!-- Left: document + stats -->
-            <div class="p-6 space-y-5">
-              <div class="flex items-center gap-3 rounded-lg bg-zinc-100 px-4 py-3">
-                <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded bg-zinc-200">
-                  <svg class="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                  </svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm font-medium text-zinc-900">Diligence_Report_Q2.pdf</p>
-                  <p class="text-xs text-zinc-400">4.2 MB · Submitted 2 min ago</p>
-                </div>
-                <span class="flex-shrink-0 rounded bg-primary px-2.5 py-1 text-xs font-medium text-zinc-900">Confidential</span>
-              </div>
-              <div class="grid grid-cols-3 divide-x divide-zinc-100 rounded-lg border border-zinc-100">
-                <div class="px-5 py-4">
-                  <p class="text-xs text-zinc-400">Audit events</p>
-                  <p class="mt-1 text-2xl font-medium text-zinc-900">1,847</p>
-                </div>
-                <div class="px-5 py-4">
-                  <p class="text-xs text-zinc-400">Policy checks</p>
-                  <p class="mt-1 text-2xl font-medium text-zinc-900">42</p>
-                </div>
-                <div class="px-5 py-4">
-                  <p class="text-xs text-zinc-400">Auto-expire</p>
-                  <p class="mt-1 text-2xl font-medium text-zinc-900">24h</p>
-                </div>
-              </div>
-            </div>
-            <!-- Right: security checks -->
-            <div class="p-6">
-              <p class="mb-3 text-xs font-medium uppercase tracking-widest text-zinc-400">Security checks</p>
-              <div class="space-y-2">
-                <div class="flex items-center gap-3 rounded-lg border border-zinc-100 px-3 py-2.5">
-                  <div class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-zinc-900">
-                    <svg class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  </div>
-                  <span class="flex-1 text-sm text-zinc-700">Data classification</span>
-                  <span class="text-xs text-zinc-400">Verified</span>
-                </div>
-                <div class="flex items-center gap-3 rounded-lg border border-zinc-100 px-3 py-2.5">
-                  <div class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-zinc-900">
-                    <svg class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  </div>
-                  <span class="flex-1 text-sm text-zinc-700">Access permissions</span>
-                  <span class="text-xs text-zinc-400">Confirmed</span>
-                </div>
-                <div class="flex items-center gap-3 rounded-lg border border-primary px-3 py-2.5">
-                  <div class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 border-primary">
-                    <span class="h-2 w-2 rounded-full bg-primary"></span>
-                  </div>
-                  <span class="flex-1 text-sm font-medium text-zinc-900">PII detection scan</span>
-                  <span class="text-xs font-medium text-zinc-500">Running…</span>
-                </div>
-                <div class="flex items-center gap-3 rounded-lg border border-zinc-100 px-3 py-2.5">
-                  <div class="h-5 w-5 flex-shrink-0 rounded-full border-2 border-zinc-200"></div>
-                  <span class="flex-1 text-sm text-zinc-400">Model route validation</span>
-                  <span class="text-xs text-zinc-300">Queued</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
-
-    <!-- ─── PROBLEM: Editorial rows with numbered dividers ──────────────── -->
+<Layout
+  title="Aiution - Enterprise AI Execution, Governance, and Modernization"
+  description="Aiution helps companies implement AI governance, modernize operations, optimize AI spend, and operate secure, reliable AI systems."
+>
+  <main class="min-w-0 overflow-x-clip pb-20">
+  <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
     <Container>
-      <section class="py-4">
-        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">The AI Security Challenge</p>
-            <h2 class="mt-3 text-4xl font-medium leading-tight text-zinc-900 md:text-5xl">Every firm we talk to has the same problem.</h2>
+      <div class="grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,280px)] lg:items-end lg:gap-16">
+        <div class="min-w-0">
+          <p class="max-w-2xl text-xl font-medium leading-8 text-zinc-700 md:text-2xl">
+            Most companies do not fail at AI because of models.
+          </p>
+          <h1 class="mt-3 max-w-4xl font-SpaceGrotesk text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-zinc-900 md:text-6xl lg:text-7xl">
+            They fail because they ignore the <span class="text-primary">operating layer</span>.
+          </h1>
+          <div class="mt-8 flex flex-row flex-wrap items-center gap-2.5">
+            <a class="inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white hover:text-zinc-900 sm:px-6 sm:py-3.5 sm:text-base" href="/contact">
+              Contact us
+            </a>
+            <a class="inline-flex items-center justify-center border border-[rgba(15,23,42,0.12)] bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 sm:px-6 sm:py-3.5 sm:text-base" href="/services">
+              View services
+            </a>
           </div>
-          <a class="flex-shrink-0 text-base font-medium text-zinc-900 underline decoration-primary decoration-2 underline-offset-4 hover:decoration-zinc-900" href="/case-studies">See how we've solved this →</a>
         </div>
-        {riskItems.map((item, index) => (
-          <div class="flex items-start gap-6 border-t border-zinc-200 py-6">
-            <span class="w-8 flex-shrink-0 text-sm font-medium text-zinc-300">0{index + 1}</span>
-            <p class="text-lg leading-7 text-zinc-800">{item}</p>
-          </div>
-        ))}
-        <div class="border-t border-zinc-200"></div>
-      </section>
-    </Container>
 
-    <!-- ─── SOLUTION: Centered pull-quote + 3-col points ────────────────── -->
-    <section class="bg-zinc-900 py-16 text-white">
-      <Container>
-        <div class="mx-auto mb-10 max-w-3xl text-center">
-          <p class="text-sm font-medium uppercase tracking-[0.18em] text-primary">Our Solution</p>
-          <p class="mt-6 text-2xl font-medium leading-snug text-white md:text-3xl">We know the difference between a governance framework that lives in a SharePoint folder and one that teams actually follow under deadline pressure. We build the second kind.</p>
+        <div class="min-w-0 border-t border-[rgba(15,23,42,0.08)] pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">What we mean</p>
+          <p class="mt-4 text-2xl font-semibold leading-snug text-zinc-900">
+            The operating layer is everything that makes AI usable in production.
+          </p>
+          <ul class="mt-5 space-y-3 text-base leading-7 text-zinc-700">
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
+              Governance, permissions, and auditability
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
+              Rollout, training, and workflow adoption
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
+              Reliability, escalation, and incident response
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
+              Modernization, vendor choice, and cost control
+            </li>
+          </ul>
         </div>
-        <div class="grid gap-4 md:grid-cols-3">
-          {["We've worked inside the environments you're trying to secure.", "Systems that pass partner review — not just an internal demo.", "We've run the same decks, the same due diligence, the same client onboarding."].map((point) => (
-            <div class="rounded-lg border border-zinc-700 p-6">
-              <span class="mb-4 block h-2 w-2 rounded-full bg-primary"></span>
-              <p class="text-base leading-7 text-zinc-300">{point}</p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-y border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.55)]">
+    <Container>
+      <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:gap-16">
+        <div>
+          <p class="section-label">Common blind spots</p>
+          <h2 class="mt-5 text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
+            The gaps that show up after the pilot works.
+          </h2>
+          <p class="mt-4 max-w-md text-lg leading-8 text-zinc-700">
+            These patterns appear across regulated firms, product teams, and internal AI programs long before anyone calls it a governance problem.
+          </p>
+        </div>
+        <div class="divide-y divide-[rgba(15,23,42,0.08)] border-y border-[rgba(15,23,42,0.08)] min-w-0">
+          {blindSpots.map((item, index) => (
+            <div class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-5">
+              <span class="font-Mono text-sm font-medium text-zinc-500">0{index + 1}</span>
+              <p class="text-base leading-7 text-zinc-800">{item}</p>
             </div>
           ))}
         </div>
-        <div class="mt-8 text-center">
-          <a class="inline-flex rounded-lg bg-primary px-6 py-3.5 text-zinc-900 hover:bg-white" href="/services">Explore our services</a>
-        </div>
-      </Container>
-    </section>
+      </div>
+    </Container>
+  </section>
 
-    <!-- ─── SERVICES: Numbered list rows ─────────────────────────────────── -->
+  <section class="py-16">
     <Container>
-      <section id="services">
-        <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Featured Services</p>
-            <h2 class="mt-3 text-4xl font-medium text-zinc-900">What we build</h2>
-          </div>
-          <a class="flex-shrink-0 text-base font-medium text-zinc-900 underline decoration-primary decoration-2 underline-offset-4 hover:decoration-zinc-900" href="/services">View all services →</a>
+      <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="section-label">What we work on</p>
+          <h2 class="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
+            Four areas where the operating layer actually matters.
+          </h2>
         </div>
-        {services.map((service, index) => (
-          <div class="group grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-6 border-t border-zinc-200 py-6">
-            <span class="text-sm font-medium text-zinc-300">0{index + 1}</span>
-            <div>
-              <h3 class="text-xl font-medium text-zinc-900">{service.title}</h3>
-              <p class="mt-1.5 text-base leading-7 text-zinc-600">{service.description}</p>
-            </div>
-            <div class="justify-self-end flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 transition-colors group-hover:bg-zinc-900 group-hover:text-white">
-              <svg class="h-5 w-5 text-zinc-600 transition-colors group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d={service.icon} />
-              </svg>
-            </div>
+        <a class="flex-shrink-0 text-base font-medium text-zinc-900 underline decoration-[rgba(205,190,120,0.8)] decoration-2 underline-offset-4 transition hover:decoration-zinc-900" href="/services">
+          View all services
+        </a>
+      </div>
+      <div class="grid gap-px border border-[rgba(15,23,42,0.08)] bg-[rgba(15,23,42,0.08)] md:grid-cols-2">
+        {focusAreas.map((area, index) => (
+          <div class="bg-white p-6 sm:p-8 min-w-0">
+            <span class="font-Mono text-sm font-medium text-zinc-500">0{index + 1}</span>
+            <h3 class="mt-3 text-xl font-semibold text-zinc-900">{area.title}</h3>
+            <p class="mt-3 text-base leading-7 text-zinc-700">{area.description}</p>
           </div>
         ))}
-        <div class="border-t border-zinc-200"></div>
-      </section>
+      </div>
     </Container>
+  </section>
 
-    <!-- ─── QUOTE: Large centered testimonial ────────────────────────────── -->
-    <section class="bg-zinc-100">
-      <Container>
-        <div class="py-14 text-center">
-          <blockquote class="mx-auto max-w-3xl">
-            <p class="text-2xl font-medium leading-snug text-zinc-900 md:text-3xl">"For the first time, I could actually answer a client when they asked how we were handling their data in our AI workflow."</p>
-            <footer class="mt-5 text-base text-zinc-500">— Global Management Consulting Firm</footer>
-          </blockquote>
-          <a class="mt-8 inline-flex rounded-lg border border-zinc-300 bg-white px-6 py-3.5 text-base text-zinc-900 hover:border-zinc-900" href="/case-studies">Read the case studies</a>
-        </div>
-      </Container>
-    </section>
-
-    <!-- ─── CTA: Centered ────────────────────────────────────────────────── -->
+  <section class="border-t border-[rgba(15,23,42,0.08)] bg-white">
     <Container>
-      <section class="py-4 text-center">
-        <h2 class="text-4xl font-medium text-zinc-900 md:text-5xl">Have a specific AI risk you're trying to solve?</h2>
-        <p class="mx-auto mt-5 max-w-2xl text-xl leading-8 text-zinc-600">Most conversations start with one use case. Tell us what you're working on and we'll take it from there.</p>
-        <a class="mt-8 inline-flex rounded-lg border border-zinc-900 bg-zinc-900 px-7 py-4 text-lg text-white hover:bg-white hover:text-zinc-900" href="/contact">Start a conversation</a>
-      </section>
+      <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <p class="section-label">Approach</p>
+          <h2 class="mt-5 max-w-3xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
+            Start with the immediate constraint and build from there.
+          </h2>
+          <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-700">
+            Most engagements begin with one problem: governance rollout, weak reliability, rising cost, vendor confusion, or implementation capacity. We scope from that constraint instead of selling a generic transformation program.
+          </p>
+        </div>
+        <a class="inline-flex flex-shrink-0 items-center justify-center border border-zinc-900 bg-zinc-900 px-6 py-3.5 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900" href="/contact">
+          Start a conversation
+        </a>
+      </div>
     </Container>
+  </section>
 
+  <section class="border-t border-[rgba(15,23,42,0.08)]">
+    <Container>
+      <div class="py-16 text-center">
+        <h2 class="mx-auto max-w-2xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
+          Have a specific AI constraint you need to resolve?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-zinc-700">
+          Most conversations start with one use case. Tell us what you are working on and we will take it from there.
+        </p>
+        <a class="mt-8 inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-7 py-4 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900" href="/contact">
+          Get in touch
+        </a>
+      </div>
+    </Container>
+  </section>
   </main>
 </Layout>

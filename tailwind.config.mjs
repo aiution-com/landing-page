@@ -18,12 +18,12 @@ export default {
 		lime: "#cdbe78",
 		zinc: {
 		  100: "#F3F3F3",
-		  200: "#F0F0F0",
-		  300: "#D9D9D9",
-		  400: "#D8D8D8",
-		  500: "#898989",
-		  600: "#B0B0B0",
-		  700: "#787878",
+		  200: "#E8E8EA",
+		  300: "#D4D4D8",
+		  400: "#9CA3AF",
+		  500: "#6B7280",
+		  600: "#5F6470",
+		  700: "#434856",
 		  800: "#292A32",
 		  900: "#191A23",
 		},
@@ -33,7 +33,9 @@ export default {
       },
 	  extend: {
 		fontFamily: {
+			Manrope: ["Manrope", "sans-serif"],
 			SpaceGrotesk: ["Space Grotesk", "sans-serif"],
+			Mono: ["IBM Plex Mono", "monospace"],
 		},
 	  },
 	},

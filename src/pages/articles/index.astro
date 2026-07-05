@@ -2,29 +2,49 @@
 import Layout from "../../layouts/Layout.astro";
 import Container from "../../components/Container.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
-const allBlogArticles: CollectionEntry<'blog'>[] = (await getCollection('blog'))
-  .sort((a:CollectionEntry<'blog'>, b:CollectionEntry<'blog'>) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const excludedSlugs = new Set([
+  "ai-driven-customer-engagement",
+  "flexible-ai-voice-video-solutions",
+  "predictive-analytics-business-intelligence",
+  "AI-Powered-Training-and-Development",
+  "Automation-and-Workflow-Optimization",
+]);
 
+const allBlogArticles: CollectionEntry<"blog">[] = (await getCollection("blog"))
+  .filter((article) => !excludedSlugs.has(article.slug))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout title="Aiution Insights - Secure AI for Professional Services">
-	<main class="space-y-20">
-		<Container>
-            <div class="py-10 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
-                <div class="mx-auto max-w-screen-sm text-center lg:mb-16 mb-10">
-                    <p class="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Insights</p>
-                    <h1 class="mb-4 text-4xl font-medium tracking-tight text-zinc-900 lg:text-5xl">Secure AI for professional services</h1>
-                    <p class="text-zinc-600 sm:text-xl leading-8">Practical thinking on AI security, governance, shadow AI, and production delivery for consulting firms.</p>
-                </div>
-                <div class="grid gap-8 lg:grid-cols-2">
-                    {allBlogArticles.map(article => (
-                        <ArticleCard article={article} />
-                    ))}
-                </div>  
-            </div>
-        </Container>
-	</main>
+<Layout
+  title="Aiution Insights - Enterprise AI Governance and Execution"
+  description="Practical writing on AI governance, security, shadow AI, agent reliability, and enterprise AI execution."
+>
+  <main class="min-w-0 overflow-x-clip pb-20">
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
+      <Container>
+        <div class="py-16 md:py-20">
+          <p class="section-label">Insights</p>
+          <h1 class="mt-5 max-w-3xl font-SpaceGrotesk text-4xl font-bold leading-tight text-zinc-900 md:text-5xl">
+            Writing on the <span class="text-primary">operating layer</span> of AI.
+          </h1>
+          <p class="mt-6 max-w-2xl text-xl leading-8 text-zinc-700">
+            Governance, security, shadow AI, agent reliability, and what it takes to run AI programs in real enterprise environments.
+          </p>
+        </div>
+      </Container>
+    </section>
+
+    <section>
+      <Container>
+        <div class="grid gap-6 py-12 lg:grid-cols-2">
+          {allBlogArticles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      </Container>
+    </section>
+  </main>
 </Layout>

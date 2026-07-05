@@ -1,18 +1,186 @@
-/* Aiution Official Astro theme */
+/* Aiution design system */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --page-bg: #fbfbf9;
+  --page-bg-strong: #f2f3ef;
+  --panel: #ffffff;
+  --panel-dark: #111827;
+  --line: rgba(15, 23, 42, 0.1);
+  --text-main: #191a23;
+  --text-soft: #5f6470;
+  --accent: #cdbe78;
+  --pointer-x: 72vw;
+  --pointer-y: 220px;
+}
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--page-bg);
+    color: var(--text-main);
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+
+  a,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  li {
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background: rgba(205, 190, 120, 0.45);
+    color: #111319;
+  }
+
   .font-outline {
     -webkit-text-stroke: 2.5px black;
     background-color: transparent;
   }
+
   .font-outline-sm {
     -webkit-text-stroke: 1.2px black;
     background-color: transparent;
+  }
+}
+
+@layer components {
+  .enterprise-shell {
+    position: relative;
+  }
+
+  .enterprise-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.018), transparent 220px);
+    z-index: -1;
+  }
+
+  .background-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+  }
+
+  .background-field__grid,
+  .background-field__glow {
+    position: absolute;
+    inset: 0;
+  }
+
+  .background-field__grid {
+    opacity: 0.28;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.06) 1px, transparent 0),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent 28%);
+    background-size: 32px 32px, 100% 100%;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.26), transparent 72%);
+  }
+
+  .background-field__glow {
+    background:
+      radial-gradient(240px circle at var(--pointer-x) var(--pointer-y), rgba(205, 190, 120, 0.08), transparent 68%),
+      radial-gradient(340px circle at calc(var(--pointer-x) * 0.96) calc(var(--pointer-y) * 1.04), rgba(15, 23, 42, 0.02), transparent 72%);
+    transition: background 220ms ease-out;
+  }
+
+  .section-label {
+    @apply inline-flex items-center text-xs font-semibold uppercase tracking-[0.22em];
+    color: #434856;
+  }
+
+  .astronav-items {
+    background: transparent;
+  }
+
+  #astronav-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border-radius: 0.375rem;
+    color: #191a23;
+    transition: background-color 150ms ease;
+  }
+
+  #astronav-menu:hover {
+    background: rgba(15, 23, 42, 0.05);
+  }
+
+  #astronav-menu:focus-visible {
+    outline: 2px solid rgba(205, 190, 120, 0.8);
+    outline-offset: 2px;
+  }
+
+  .prose-safe {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .surface-panel {
+    @apply border;
+    border-color: rgba(15, 23, 42, 0.1);
+    background: var(--panel);
+    box-shadow: none;
+  }
+
+  .surface-panel-dark {
+    @apply border text-white;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: #101828;
+    box-shadow: none;
+  }
+
+  .metric-tile {
+    @apply border p-5;
+    border-color: rgba(15, 23, 42, 0.1);
+    background: #fff;
+  }
+
+  .dark-metric {
+    @apply border p-5;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .accent-rule {
+    height: 1px;
+    background: rgba(205, 190, 120, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-field__glow {
+    transition: none;
   }
 }
 
@@ -22,15 +190,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #eef1f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #000000;
+  background: #111319;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #4a4d56;
 }
 
 /* markdown style */
@@ -53,77 +221,80 @@
 }
 
 /* accordion style */
-
 .accordion__icon::before,
-  .accordion__icon::after {
-    content: "";
-    position: absolute;
-    background-color: black;
-    transition: opacity 0.3s ease;
-  }
+.accordion__icon::after {
+  content: "";
+  position: absolute;
+  background-color: black;
+  transition: opacity 0.3s ease;
+}
 
-  .accordion__icon::before {
-    width: 100%;
-    height: 6px; /* Increased from 2px to 6px */
-    left: 0;
-    top: calc(50% - 3px); /* Adjusted to center the thicker line */
-  }
+.accordion__icon::before {
+  width: 100%;
+  height: 6px;
+  left: 0;
+  top: calc(50% - 3px);
+}
 
-  .accordion__icon::after {
-    width: 6px; /* Increased from 2px to 6px */
-    height: 100%;
-    left: calc(50% - 3px); /* Adjusted to center the thicker line */
-    top: 0;
-  }
+.accordion__icon::after {
+  width: 6px;
+  height: 100%;
+  left: calc(50% - 3px);
+  top: 0;
+}
 
-  .accordion__icon.collapsed::after {
-    opacity: 0;
-  }
+.accordion__icon.collapsed::after {
+  opacity: 0;
+}
 
-  /* Slider */
-  .bubble {
-    position: relative;
-    padding: 8%;
-    background-color: black;
-    color: white;
-    border-radius: 45px;
-    border: 1px solid #cdbe78;
-  }
-  .bubble:after {
-    content: "";
-    position: absolute;
-    bottom: -20px; /* Adjust this value to move the arrow up or down */
-    left: 50px; /* Adjust this value to move the arrow left or right */
-    border-width: 22px; /* Adjust this value to change the size of the arrow */
-    border-style: solid;
-    border-color: black transparent transparent black;
-  }
-  .bubble:before {
-    content: "";
-    position: absolute;
-    bottom: -40px; /* This should be 2px more than the bottom value of .bubble:after */
-    left: 48px; /* This should be 1px less than the left value of .bubble:after */
-    border-width: 20px; /* Adjust this to match the border-width of .bubble:after */
-    border-style: solid;
-    border-color: #cdbe78 transparent transparent #cdbe78;
-  }
-  .swiper-wrapper {
-    position: relative;
-  }
-  .swiper-slide {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 500ms ease-in-out;
-  }
-  .swiper-pagination {
-    display: flex;
-    align-items: center;
-    width: auto !important;
-    position: static !important;
-  }
+/* Slider */
+.bubble {
+  position: relative;
+  padding: 8%;
+  background-color: black;
+  color: white;
+  border-radius: 45px;
+  border: 1px solid #cdbe78;
+}
 
-/* Some design */
+.bubble:after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50px;
+  border-width: 22px;
+  border-style: solid;
+  border-color: black transparent transparent black;
+}
+
+.bubble:before {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 48px;
+  border-width: 20px;
+  border-style: solid;
+  border-color: #cdbe78 transparent transparent #cdbe78;
+}
+
+.swiper-wrapper {
+  position: relative;
+}
+
+.swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 500ms ease-in-out;
+}
+
+.swiper-pagination {
+  display: flex;
+  align-items: center;
+  width: auto !important;
+  position: static !important;
+}
+
 .bg-lime {
   background-color: #cdbe78;
 }

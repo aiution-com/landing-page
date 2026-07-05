@@ -1,43 +1,83 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Container from '../components/Container.astro';
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/Container.astro";
 ---
 
-<Layout>
-  <Container>
-    <div class="py-12">
-      <h1 class="text-4xl font-bold text-center mb-8">Privacy Policy</h1>
-      <p class="mb-4">
-        At Aiution, we are committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and safeguard your personal information.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Information We Collect</h2>
-      <p class="mb-4">
-        We collect information that you provide to us directly, such as when you create an account, fill out a form, or communicate with us. This may include your name, email address, phone number, and other contact details.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">How We Use Your Information</h2>
-      <p class="mb-4">
-        We use the information we collect to provide, maintain, and improve our services. This includes using your information to communicate with you, process transactions, and personalize your experience.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Sharing Your Information</h2>
-      <p class="mb-4">
-        We do not share your personal information with third parties except as necessary to provide our services, comply with the law, or protect our rights.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Your Choices</h2>
-      <p class="mb-4">
-        You have choices regarding the information you provide to us. You can choose not to provide certain information, but this may limit your ability to use some of our services.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Security</h2>
-      <p class="mb-4">
-        We take reasonable measures to protect your personal information from unauthorized access, use, or disclosure. However, no internet or email transmission is ever fully secure or error-free.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Changes to This Policy</h2>
-      <p class="mb-4">
-        We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on our website.
-      </p>
-      <h2 class="text-2xl font-semibold mb-4">Contact Us</h2>
-      <p class="mb-4">
-        If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@aiution.com" class="text-blue-600">support@aiution.com</a>.
-      </p>
-    </div>
-  </Container>
+<Layout
+  title="Privacy Policy - Aiution"
+  description="How Aiution collects, uses, and protects information when you visit the site or contact us."
+>
+  <main class="min-w-0 overflow-x-clip pb-20">
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
+      <Container>
+        <div class="py-16 md:py-20">
+          <h1 class="max-w-3xl font-SpaceGrotesk text-4xl font-bold leading-tight text-zinc-900 md:text-5xl">
+            Privacy policy
+          </h1>
+          <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-700">
+            How we handle information when you visit Aiution or get in touch.
+          </p>
+        </div>
+      </Container>
+    </section>
+
+    <section>
+      <Container>
+        <div class="prose-safe max-w-3xl space-y-8 py-12 text-base leading-7 text-zinc-700">
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">Information we collect</h2>
+            <p class="mt-3">
+              When you email us or use the contact address on this site, we receive the information you choose to send — typically your name, email address, company, and message content.
+            </p>
+            <p class="mt-3">
+              We also collect standard website analytics data such as pages visited, approximate location, device type, and referral source through Google Analytics.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">How we use it</h2>
+            <p class="mt-3">
+              We use contact information to respond to inquiries, scope engagements, and communicate about work you have asked us to discuss. Analytics data helps us understand how the site is used and improve it.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">Sharing</h2>
+            <p class="mt-3">
+              We do not sell your personal information. We share data only when needed to operate the site (for example analytics providers), when required by law, or with your consent.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">Retention and security</h2>
+            <p class="mt-3">
+              We keep contact correspondence for as long as needed to respond, maintain client records, or meet legal obligations. We apply reasonable measures to protect information, but no online transmission is completely secure.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">Your choices</h2>
+            <p class="mt-3">
+              You can request access to, correction of, or deletion of personal information you have shared with us by emailing
+              <a class="text-zinc-900 underline decoration-primary decoration-2 underline-offset-4 hover:decoration-zinc-900" href="mailto:contact@aiution.com">contact@aiution.com</a>.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold text-zinc-900">Updates</h2>
+            <p class="mt-3">
+              We may update this policy as the site or our services change. The current version will always be posted on this page.
+            </p>
+          </div>
+
+          <div class="border-t border-[rgba(15,23,42,0.08)] pt-8">
+            <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Questions</p>
+            <p class="mt-3">
+              <a class="text-zinc-900 underline decoration-primary decoration-2 underline-offset-4 hover:decoration-zinc-900" href="mailto:contact@aiution.com">contact@aiution.com</a>
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
 </Layout>

@@ -2,69 +2,304 @@
 import Container from "../components/Container.astro";
 import Layout from "../layouts/Layout.astro";
 
-const services = [
+const serviceGroups = [
   {
-    title: "Custom AI Tool Development",
-    description: "We build the specific tool your team needs — a secure document review system, a research assistant with proper data boundaries, a knowledge platform that keeps each client's data isolated. Security architecture comes first, not as a layer on top. Most of our clients have tried the generic version already. They come to us when they need it to actually hold up.",
-    benefits: ["End-to-end encryption patterns", "Secure data pipelines", "Audit trails and role-based access", "Compliance-aware architecture"],
+    id: "governance",
+    index: "01",
+    need: "We need governance and compliance in place",
+    name: "AI governance and compliance operations",
+    tagline: "Turn policy into controls people actually follow under deadline pressure.",
+    description:
+      "Most firms have an AI policy. Fewer have controls that work when consultants paste client data into a tool at 11pm. We implement governance that fits how your teams really operate.",
+    signals: [
+      "AI usage is spreading faster than legal or security can review it",
+      "You have a policy document but no clear approval or audit trail",
+      "DPDP, client confidentiality, or sector rules are starting to apply to AI workflows",
+    ],
+    outcome: "Clear ownership, usable controls, audit-ready documentation, and a governance model your teams can follow without slowing delivery to a halt.",
+    services: [
+      {
+        name: "DPDP and AI governance implementation",
+        detail: "Data boundaries, consent flows, retention rules, and AI-specific controls mapped to your regulatory context.",
+      },
+      {
+        name: "AI readiness audit",
+        detail: "A structured review of current AI usage, leakage risk, policy gaps, and what to fix first.",
+      },
+      {
+        name: "Monthly compliance operations",
+        detail: "Ongoing monitoring, control checks, and governance support so compliance does not reset after the first audit.",
+      },
+    ],
   },
   {
-    title: "AI Security & Governance Assessment",
-    description: "Before you can govern AI, you need to know how it's actually being used — not how your policy says it should be used. We map current usage, surface the risks nobody's tracking yet, and give you a governance model you can present to partners and clients with confidence.",
-    benefits: ["Risk assessment report", "Policy and control design", "Partner-ready governance model", "Training and monitoring plan"],
+    id: "rollout",
+    index: "02",
+    need: "Our teams need to adopt AI safely",
+    name: "AI rollout and team enablement",
+    tagline: "Get from pilot enthusiasm to workflows your firm can run every week.",
+    description:
+      "Adoption fails when training is generic and tooling is disconnected from real deliverables. We roll out AI inside the workflows your teams already use.",
+    signals: [
+      "A few power users are ahead while everyone else is unsure what is allowed",
+      "Pilots work in demos but stall when they hit real client or internal work",
+      "You need structured training, not another lunch-and-learn on prompting",
+    ],
+    outcome: "Teams that know what to use, how to use it safely, and where AI fits in their actual delivery process.",
+    services: [
+      {
+        name: "AI training and implementation for teams",
+        detail: "Role-based enablement, workflow design, and hands-on rollout inside live team environments.",
+      },
+      {
+        name: "AI implementation for regulated or document-heavy firms",
+        detail: "Deployment patterns for firms where confidentiality, review steps, and document workflows cannot be an afterthought.",
+      },
+    ],
   },
   {
-    title: "Managed Secure AI Services",
-    description: "Your team will use AI tools whether you give them approved ones or not. We set up monitored, vetted workflows for the tasks they're already doing — so the answer isn't 'don't use it', it's 'use this instead'. That's a governance model that actually sticks.",
-    benefits: ["Controlled platform access", "Usage monitoring", "Compliance assurance", "Approved workflow library"],
+    id: "reliability",
+    index: "03",
+    need: "We're putting agents into production",
+    name: "AI agent reliability and security",
+    tagline: "Make agentic systems survivable before they touch real users or data.",
+    description:
+      "Agents look capable in a sandbox until permissions, edge cases, and failure modes show up in production. We test, harden, and prepare your team to own what ships.",
+    signals: [
+      "An agent demo impressed leadership but no one owns reliability or escalation",
+      "You are unsure what happens when the agent hits bad data, wrong tools, or ambiguous instructions",
+      "Security review is blocking launch because failure handling was never designed in",
+    ],
+    outcome: "Production-ready agents with tested failure paths, security review support, and a clear incident playbook.",
+    services: [
+      {
+        name: "AI agent QA and reliability lab",
+        detail: "Structured testing for edge cases, tool misuse, drift, and breakdown scenarios before go-live.",
+      },
+      {
+        name: "AI agent security",
+        detail: "Permission models, data exposure review, prompt injection hardening, and access control design.",
+      },
+      {
+        name: "AI incident response",
+        detail: "Runbooks, escalation paths, and support when an AI system misbehaves in production.",
+      },
+      {
+        name: "Enterprise AI sandbox",
+        detail: "A controlled environment to test agents, integrations, and policies before wider rollout.",
+      },
+    ],
   },
   {
-    title: "Embedded AI Engineering",
-    description: "You need an AI engineer who understands both sides of the table. Ours have worked in consulting environments — they know the delivery pace, the client sensitivity, and why 'move fast' has real limits when regulated data is involved. Available on project or retainer, no full-time hire required.",
-    benefits: ["Vetted senior AI engineers", "Flexible engagement models", "No ramp-up on consulting context", "Hands-on production delivery"],
+    id: "modernization",
+    index: "04",
+    need: "We need to modernize legacy systems",
+    name: "Legacy modernization with AI",
+    tagline: "Use AI to accelerate migration without carrying old workflow debt forward.",
+    description:
+      "Legacy systems slow every AI initiative downstream. We modernize the software and workflows that AI depends on, not just bolt models onto brittle infrastructure.",
+    signals: [
+      "Critical internal tools are old, manual, or held together with workarounds",
+      "AI pilots keep hitting the same data and workflow bottlenecks",
+      "You want modernization that reduces operational drag, not another layer on top of legacy debt",
+    ],
+    outcome: "Modernized workflows and systems that give AI cleaner inputs, faster delivery paths, and less operational fragility.",
+    services: [
+      {
+        name: "Legacy software modernization with AI",
+        detail: "Targeted redesign and migration of old systems where AI can accelerate analysis, rewrite, or workflow replacement.",
+      },
+    ],
+  },
+  {
+    id: "cost",
+    index: "05",
+    need: "AI costs are getting out of control",
+    name: "AI cost optimization and waste reduction",
+    tagline: "Find what is leaking spend across cloud, tooling, and abandoned pilots.",
+    description:
+      "AI cost problems rarely show up in one line item. They hide across duplicate subscriptions, idle infrastructure, over-provisioned models, and pilots that never shut down.",
+    signals: [
+      "AI and cloud spend is rising without a clear owner or usage map",
+      "Multiple teams are paying for overlapping tools and model access",
+      "You suspect spend is going to experiments that should have been killed months ago",
+    ],
+    outcome: "A clear picture of where AI money goes, what to cut, what to consolidate, and how to control spend as usage scales.",
+    services: [
+      {
+        name: "Cloud and AI cost optimization",
+        detail: "Usage review, model routing, infrastructure right-sizing, and ongoing cost control recommendations.",
+      },
+      {
+        name: "AI waste audit",
+        detail: "Identification of redundant tools, zombie pilots, and spend with no measurable business return.",
+      },
+    ],
+  },
+  {
+    id: "vendor",
+    index: "06",
+    need: "We're choosing an AI vendor",
+    name: "Vendor evaluation and procurement support",
+    tagline: "Buy the right tool with eyes open on data, security, and fit.",
+    description:
+      "Vendor decks optimize for demos, not your operating reality. We evaluate options against how your teams work, what data they touch, and what controls you actually need.",
+    signals: [
+      "Procurement is comparing vendors on features, not data handling or operational fit",
+      "You need an independent view before signing a multi-year AI platform deal",
+      "Internal stakeholders disagree on which tool should become the standard",
+    ],
+    outcome: "A structured vendor comparison, risk framing, and a recommendation your security, legal, and delivery teams can align on.",
+    services: [
+      {
+        name: "AI procurement and vendor evaluation desk",
+        detail: "Requirements mapping, vendor shortlisting, security and data review, and procurement decision support.",
+      },
+    ],
+  },
+  {
+    id: "data",
+    index: "07",
+    need: "Our data isn't ready for AI",
+    name: "Data cleanup and knowledge migration",
+    tagline: "Fix the inputs before you blame the model for bad outputs.",
+    description:
+      "AI quality problems often start upstream — fragmented documents, stale knowledge bases, inconsistent metadata, and no clear source of truth. We prepare the material your systems need to work.",
+    signals: [
+      "Retrieval quality is poor because source documents are messy or duplicated",
+      "Knowledge is spread across drives, wikis, inboxes, and tribal memory",
+      "You are about to launch an AI product on data nobody has cleaned in years",
+    ],
+    outcome: "Cleaner knowledge assets, better retrieval inputs, and a migration path from scattered information to AI-ready source material.",
+    services: [
+      {
+        name: "AI data cleanup and knowledge migration",
+        detail: "Source review, deduplication, structuring, and migration of internal knowledge into AI-usable formats.",
+      },
+    ],
   },
 ];
 ---
 
-<Layout title="Secure AI Services for Professional Services - Aiution">
-  <main class="space-y-20 pb-20">
-    <Container>
-      <section class="max-w-4xl py-16">
-        <p class="text-sm font-medium uppercase tracking-[0.18em] text-zinc-500">Services</p>
-        <h1 class="mt-5 text-5xl font-medium leading-tight text-zinc-900 md:text-6xl">Four ways firms come to us. Here's what each one looks like.</h1>
-        <p class="mt-6 text-xl leading-8 text-zinc-700">From one-off governance assessments to embedded AI engineering teams — we work at whatever level of depth the engagement calls for.</p>
-      </section>
-    </Container>
-
-    <Container>
-      <div class="grid gap-6">
-        {services.map((service, index) => (
-          <article class="grid gap-8 rounded-lg border border-zinc-200 bg-white p-7 md:grid-cols-[0.85fr_1.15fr] md:p-9">
-            <div>
-              <p class="text-sm font-medium text-zinc-500">0{index + 1}</p>
-              <h2 class="mt-4 text-3xl font-medium leading-tight text-zinc-900">{service.title}</h2>
-              <p class="mt-5 text-lg leading-8 text-zinc-600">{service.description}</p>
-            </div>
-            <div class="grid content-start gap-3 sm:grid-cols-2">
-              {service.benefits.map((benefit) => (
-                <div class="rounded-lg bg-zinc-100 px-5 py-4 text-zinc-800">{benefit}</div>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </Container>
-
-    <Container>
-      <section class="rounded-lg bg-zinc-900 p-8 text-white md:p-12">
-        <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <h2 class="text-3xl font-medium">Tell us the specific thing you're worried about.</h2>
-            <p class="mt-3 text-lg leading-7 text-zinc-300">Could be a tool you want to build, a shadow AI concern, an upcoming engagement with a security-conscious client, or just an honest question about where you stand.</p>
-          </div>
-          <a class="inline-flex justify-center rounded-lg bg-primary px-6 py-4 text-lg text-zinc-900 hover:bg-white" href="/contact">Get in touch</a>
+<Layout
+  title="Services - Aiution"
+  description="Explore Aiution's services across AI governance, implementation, modernization, reliability, security, vendor evaluation, and cost optimization."
+>
+  <main class="min-w-0 overflow-x-clip pb-20">
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
+      <Container>
+        <div class="py-20 md:py-24">
+          <p class="section-label">Services</p>
+          <h1 class="mt-5 max-w-3xl font-SpaceGrotesk text-5xl font-bold leading-[0.98] tracking-[-0.03em] text-zinc-900 md:text-6xl">
+            Find what matches your <span class="text-primary">situation</span>.
+          </h1>
+          <p class="mt-6 max-w-2xl text-xl leading-8 text-zinc-700">
+            Start with the problem that sounds like yours. Each section explains when it applies, what changes, and the exact services underneath.
+          </p>
         </div>
-      </section>
-    </Container>
+      </Container>
+    </section>
+
+    <section class="border-b border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.55)]">
+      <Container>
+        <div class="py-12">
+          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">What brings you here?</p>
+          <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {serviceGroups.map((group) => (
+              <a
+                href={`#${group.id}`}
+                class="group relative min-w-0 overflow-hidden border border-[rgba(15,23,42,0.1)] bg-white p-5 transition hover:border-zinc-900"
+              >
+                <span class="font-Mono text-sm font-medium text-zinc-500 transition group-hover:text-primary">{group.index}</span>
+                <p class="mt-3 text-base font-semibold leading-7 text-zinc-900">{group.need}</p>
+                <p class="mt-2 text-sm leading-6 text-zinc-600">{group.tagline}</p>
+                <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-zinc-700 transition group-hover:text-zinc-900">
+                  See details
+                  <span class="transition group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section>
+      <Container>
+        <div class="space-y-6 py-12">
+          {serviceGroups.map((group, index) => (
+            <article
+              id={group.id}
+              class:list={[
+                "scroll-mt-24 overflow-hidden border border-[rgba(15,23,42,0.08)]",
+                index % 2 === 0 ? "bg-white" : "bg-[rgba(255,255,255,0.72)]",
+              ]}
+            >
+              <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)]">
+                <div class="border-b border-[rgba(15,23,42,0.08)] p-6 sm:p-8 lg:border-b-0 lg:border-r min-w-0">
+                  <div class="flex items-start justify-between gap-4">
+                    <p class="font-Mono text-sm font-medium text-primary">{group.index}</p>
+                    <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Your situation</p>
+                  </div>
+                  <h2 class="mt-4 font-SpaceGrotesk text-3xl font-bold leading-tight text-zinc-900 md:text-4xl">{group.need}</h2>
+                  <p class="mt-3 text-lg font-medium leading-8 text-zinc-800">{group.tagline}</p>
+                  <p class="mt-4 text-base leading-7 text-zinc-700">{group.description}</p>
+
+                  <div class="mt-8">
+                    <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">You might be here if</p>
+                    <ul class="mt-4 space-y-3">
+                      {group.signals.map((signal) => (
+                        <li class="flex gap-3 text-base leading-7 text-zinc-700">
+                          <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
+                          {signal}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="p-6 sm:p-8 min-w-0">
+                  <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">What changes</p>
+                  <p class="mt-4 text-base leading-7 text-zinc-800">{group.outcome}</p>
+
+                  <div class="mt-8 border-t border-[rgba(15,23,42,0.08)] pt-8">
+                    <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Services in this area</p>
+                    <p class="mt-2 text-sm text-zinc-600">{group.name}</p>
+                    <ul class="mt-5 space-y-4">
+                      {group.services.map((service) => (
+                        <li class="border-l-2 border-primary/50 pl-4">
+                          <p class="text-base font-semibold text-zinc-900">{service.name}</p>
+                          <p class="mt-1 text-sm leading-6 text-zinc-700">{service.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-t border-[rgba(15,23,42,0.08)] bg-zinc-900 text-white">
+      <Container>
+        <div class="grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div>
+            <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">Engagement model</p>
+            <p class="mt-4 max-w-2xl text-2xl font-semibold leading-snug text-white">
+              Most work starts as an audit or scoped implementation, then moves to retainer or external execution depending on what you need to run in-house.
+            </p>
+            <p class="mt-4 text-base leading-7 text-zinc-300">Audit · Implementation · Retainer · External execution partner</p>
+          </div>
+          <a
+            class="inline-flex flex-shrink-0 items-center justify-center border border-white bg-white px-6 py-3.5 text-base font-medium text-zinc-900 transition hover:bg-transparent hover:text-white"
+            href="/contact"
+          >
+            Discuss your need
+          </a>
+        </div>
+      </Container>
+    </section>
   </main>
 </Layout>
