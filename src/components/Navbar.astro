@@ -15,7 +15,7 @@ const menuitems = [
   <nav class="fixed left-0 top-0 z-50 w-full border-b border-[rgba(15,23,42,0.08)] bg-[rgba(251,251,249,0.96)] backdrop-blur-xl">
     <Container>
       <Astronav closeOnClick>
-        <header class="grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr]">
+        <header class="grid grid-cols-[1fr_auto] md:grid-cols-[auto_1fr_auto]">
           <a href="/" class="col-start-1 row-start-1 flex h-16 items-center">
             <img
               src="/Logo.svg"
@@ -28,19 +28,19 @@ const menuitems = [
             />
           </a>
 
-          <div class="col-start-2 row-start-1 flex h-16 items-center lg:hidden">
+          <div class="col-start-2 row-start-1 flex h-16 items-center md:hidden">
             <MenuIcon class="h-6 w-6 text-zinc-900" />
           </div>
 
           <MenuItems
-            class="astronav-items col-span-2 row-start-2 hidden w-full max-lg:border-t max-lg:border-[rgba(15,23,42,0.08)] max-lg:pb-4 max-lg:pt-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex lg:h-16 lg:items-center lg:justify-center lg:border-0 lg:pb-0 lg:pt-0"
+            class="astronav-items col-span-2 row-start-2 hidden w-full max-md:border-t max-md:border-[rgba(15,23,42,0.08)] max-md:pb-4 max-md:pt-2 md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:h-16 md:items-center md:justify-center md:border-0 md:pb-0 md:pt-0"
           >
-            <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-6">
+            <ul class="flex flex-col md:flex-row md:items-center md:gap-5">
               {menuitems.map((item) => (
                 <li>
                   <a
                     href={item.href}
-                    class="block py-3.5 text-base font-medium text-zinc-800 transition hover:text-zinc-900 max-lg:border-b max-lg:border-[rgba(15,23,42,0.06)] max-lg:last:border-b-0 lg:py-0 lg:text-sm lg:text-zinc-600"
+                    class="block py-3.5 text-base font-medium text-zinc-800 transition hover:text-zinc-900 max-md:border-b max-md:border-[rgba(15,23,42,0.06)] max-md:last:border-b-0 md:py-0 md:text-sm md:text-zinc-600"
                   >
                     {item.label}
                   </a>
@@ -48,6 +48,13 @@ const menuitems = [
               ))}
             </ul>
           </MenuItems>
+
+          <a
+            href="/contact"
+            class="hidden h-10 items-center justify-center border border-zinc-900 bg-zinc-900 px-3.5 text-sm font-medium text-white transition hover:bg-white hover:text-zinc-900 md:col-start-3 md:row-start-1 md:inline-flex"
+          >
+            Book audit call
+          </a>
         </header>
       </Astronav>
     </Container>

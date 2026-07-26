@@ -3,7 +3,7 @@ import Container from "../components/Container.astro";
 import Layout from "../layouts/Layout.astro";
 
 const contactEmail = "contact@aiution.com";
-const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent("Aiution inquiry")}`;
+const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent("AI Readiness & Waste Audit call")}`;
 
 const reasons = [
   { label: "Governance and compliance", href: "/services#governance" },
@@ -23,8 +23,8 @@ const emailPrompts = [
 ---
 
 <Layout
-  title="Contact Aiution - Discuss Your AI Rollout, Governance, or Modernization"
-  description="Contact Aiution to discuss AI governance implementation, modernization, reliability, security, vendor evaluation, or enterprise AI execution support."
+  title="Book an AI Readiness & Waste Audit Call | Aiution"
+  description="Book a short call with Aiution to discuss AI waste, confidentiality risk, and the best workflow to improve first."
 >
   <main class="min-w-0 overflow-x-clip pb-20">
     <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
@@ -32,13 +32,13 @@ const emailPrompts = [
         <div class="grid min-w-0 gap-12 py-20 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,300px)] lg:items-start lg:gap-16">
           <div class="min-w-0">
             <p class="max-w-2xl text-xl font-medium leading-8 text-zinc-700 md:text-2xl">
-              Most conversations start with one constraint.
+              Start with one focused conversation.
             </p>
             <h1 class="mt-3 max-w-3xl font-SpaceGrotesk text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-zinc-900 md:text-6xl">
-              Tell us the AI issue that already needs an <span class="text-primary">executive decision</span>.
+              Book a short call about the <span class="text-primary">AI issue</span> you need to resolve.
             </h1>
             <p class="mt-6 max-w-2xl text-xl leading-8 text-zinc-700">
-              Governance rollout, modernization, reliability, cost leakage, vendor evaluation, implementation capacity, or an active incident.
+              We start with a five-day AI Readiness &amp; Waste Audit for law firms, consulting firms, and document-heavy teams.
             </p>
 
             <div class="mt-10">
@@ -46,7 +46,7 @@ const emailPrompts = [
                 class="inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-6 py-3.5 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900"
                 href={mailtoHref}
               >
-                Email the team
+                Book a 20-minute audit call
               </a>
             </div>
 
@@ -71,12 +71,12 @@ const emailPrompts = [
             <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">What happens next</p>
             <ol class="mt-5 space-y-5">
               <li class="border-l-2 border-primary/50 pl-4">
-                <p class="text-base font-semibold text-zinc-900">We reply within one business day</p>
+                <p class="text-base font-semibold text-zinc-900">We reply with available times within one business day</p>
                 <p class="mt-1 text-sm leading-6 text-zinc-700">Directly from the team, not an intake bot.</p>
               </li>
               <li class="border-l-2 border-primary/50 pl-4">
-                <p class="text-base font-semibold text-zinc-900">We scope from your constraint</p>
-                <p class="mt-1 text-sm leading-6 text-zinc-700">Audit, implementation, retainer, or external execution — depending on what you actually need.</p>
+                <p class="text-base font-semibold text-zinc-900">We identify the best next step</p>
+                <p class="mt-1 text-sm leading-6 text-zinc-700">Usually an audit, implementation pilot, or governance and reliability engagement.</p>
               </li>
               <li class="border-l-2 border-primary/50 pl-4">
                 <p class="text-base font-semibold text-zinc-900">We treat it as confidential</p>
