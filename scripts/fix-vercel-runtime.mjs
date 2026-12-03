@@ -12,7 +12,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const RUNTIME = "nodejs20.x";
+const RUNTIME = "nodejs22.x";
 const FUNCTIONS_DIR = ".vercel/output/functions";
 
 async function patchConfigFile(path) {
