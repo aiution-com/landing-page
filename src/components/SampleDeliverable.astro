@@ -1,0 +1,285 @@
+---
+import Container from "./Container.astro";
+
+const tools = [
+  { name: "Microsoft Copilot", purpose: "Drafting and summarisation", team: "Operations", owner: "Maya Chen", users: 42, spend: 1260, data: "Internal", status: "Approved", tone: "approved", last: "18 Oct 2026" },
+  { name: "ChatGPT Team", purpose: "Research and document drafting", team: "Client delivery", owner: "Daniel Lee", users: 28, spend: 840, data: "Internal", status: "In review", tone: "review", last: "16 Oct 2026" },
+  { name: "Claude Team", purpose: "Long document analysis", team: "Client delivery", owner: "Priya Shah", users: 14, spend: 420, data: "Confidential", status: "Needs control", tone: "risk", last: "14 Oct 2026" },
+  { name: "Notion AI", purpose: "Knowledge search", team: "Operations", owner: "Maya Chen", users: 36, spend: 360, data: "Internal", status: "Approved", tone: "approved", last: "11 Oct 2026" },
+  { name: "Otter.ai", purpose: "Meeting transcription", team: "Client delivery", owner: "Daniel Lee", users: 22, spend: 484, data: "Confidential", status: "Needs control", tone: "risk", last: "08 Oct 2026" },
+  { name: "Perplexity Pro", purpose: "Research assistance", team: "Growth", owner: "Alex Rivera", users: 18, spend: 360, data: "Public", status: "In review", tone: "review", last: "07 Oct 2026" },
+  { name: "Grammarly Business", purpose: "Writing assistance", team: "Growth", owner: "Alex Rivera", users: 32, spend: 480, data: "Internal", status: "Approved", tone: "approved", last: "04 Oct 2026" },
+  { name: "Zapier AI", purpose: "Intake automation", team: "Operations", owner: "Maya Chen", users: 6, spend: 299, data: "Confidential", status: "In review", tone: "review", last: "02 Oct 2026" },
+];
+const total = tools.reduce((sum, item) => sum + item.spend, 0);
+const risks = [
+  { id: "R-01", severity: "High", title: "Client documents used without a defined data route", area: "Document analysis", owner: "Priya Shah", evidence: "Two teams use separate AI workspaces for confidential document review; neither has a documented approved data boundary.", decision: "Select one controlled workspace and restrict confidential uploads until the route is approved.", due: "31 Oct" },
+  { id: "R-02", severity: "High", title: "Meeting transcripts retained without a consistent rule", area: "Meetings", owner: "Daniel Lee", evidence: "Retention settings and consent practices vary by team. Twenty-two licensed users have access.", decision: "Set consent, retention and deletion standards; verify settings on every active workspace.", due: "07 Nov" },
+  { id: "R-03", severity: "Medium", title: "Three writing tools overlap in the same teams", area: "Software spend", owner: "Alex Rivera", evidence: "Drafting and rewriting use cases overlap across Copilot, ChatGPT Team and Grammarly Business.", decision: "Review seat activity and renewal dates; consolidate low-use licenses after the pilot.", due: "14 Nov" },
+  { id: "R-04", severity: "Medium", title: "Automated intake has no named exception reviewer", area: "Workflow control", owner: "Maya Chen", evidence: "The intake automation routes exceptions into a shared queue with no accountable reviewer.", decision: "Assign an owner and add approval steps for sensitive requests.", due: "21 Nov" },
+];
+const actions = [
+  { id: "A-01", title: "Approve data classes for AI tools", owner: "Maya Chen", due: "31 Oct", phase: "Now", risk: "R-01", status: "In progress" },
+  { id: "A-02", title: "Lock transcript retention to 30 days", owner: "Daniel Lee", due: "07 Nov", phase: "Now", risk: "R-02", status: "Open" },
+  { id: "A-03", title: "Review active seats and renewals", owner: "Alex Rivera", due: "14 Nov", phase: "Next", risk: "R-03", status: "Open" },
+  { id: "A-04", title: "Pilot controlled document review", owner: "Priya Shah", due: "21 Nov", phase: "Next", risk: "R-01", status: "Open" },
+  { id: "A-05", title: "Add exception approval to intake", owner: "Maya Chen", due: "28 Nov", phase: "Next", risk: "R-04", status: "Open" },
+  { id: "A-06", title: "Measure adoption and consolidate seats", owner: "Alex Rivera", due: "12 Dec", phase: "Later", risk: "R-03", status: "Open" },
+];
+---
+
+<section id="sample-deliverable" class="sample-section">
+  <Container>
+    <div class="sample-intro">
+      <div><p class="section-label">Inside the audit</p><h2>A working view of your AI estate.</h2></div>
+      <p>See the kind of decisions an audit should support. This interactive workspace uses fictional company data to show tools, owners, risks, and next actions in context.</p>
+    </div>
+    <div class="workspace" data-workspace>
+      <header class="workspace-topbar">
+        <div class="workspace-brand"><span class="workspace-logo">a<span>.</span></span><span class="workspace-brand-name">Aiution <span>/ Client workspace</span></span></div>
+        <div class="workspace-top-actions"><span class="sample-badge"><i></i> Illustrative sample</span><span class="workspace-avatar" aria-hidden="true">AC</span></div>
+      </header>
+      <div class="workspace-shell">
+        <aside class="workspace-sidebar">
+          <div class="workspace-selector"><span class="company-mark">N</span><span><strong>Northstar Group</strong><small>Example organization</small></span><span class="chevron">⌄</span></div>
+          <p class="nav-label">WORKSPACE</p>
+          <nav class="workspace-nav" aria-label="Sample dashboard views" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-controls="sample-overview" id="sample-tab-overview" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sample-inventory" id="sample-tab-inventory" data-view="inventory"><span class="nav-icon">▤</span> Tool inventory <small>8</small></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sample-risks" id="sample-tab-risks" data-view="risks"><span class="nav-icon">◇</span> Risk register <small>4</small></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sample-actions" id="sample-tab-actions" data-view="actions"><span class="nav-icon">☑</span> Action plan <small>6</small></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sample-report" id="sample-tab-report" data-view="report"><span class="nav-icon">▧</span> Executive report</button>
+          </nav>
+          <div class="sidebar-bottom"><span class="sidebar-bottom-dot"></span><span>Audit snapshot<br /><strong>24 October 2026</strong></span></div>
+        </aside>
+        <div class="workspace-main">
+          <div class="workspace-utility"><span>Northstar Group <span class="utility-slash">/</span> <strong data-breadcrumb>Overview</strong></span><span>AI Readiness &amp; Waste Audit</span></div>
+          <section class="workspace-view" role="tabpanel" id="sample-overview" aria-labelledby="sample-tab-overview" data-panel="overview">
+            <div class="view-header"><div><p class="view-eyebrow">AUDIT OVERVIEW</p><h3>AI at a glance</h3><p>What is in use, where attention is needed, and who owns the next move.</p></div><span class="review-chip">Review completed <b>24 Oct 2026</b></span></div>
+            <div class="metrics">
+              <div class="metric"><span>Active AI tools</span><strong>8</strong><small>Across 3 teams</small></div>
+              <div class="metric"><span>Monthly license spend</span><strong>${total.toLocaleString("en-US")}</strong><small>Estimated, USD / month</small></div>
+              <div class="metric"><span>Open risks</span><strong>4</strong><small><i class="small-dot red"></i> 2 high priority</small></div>
+              <div class="metric"><span>Actions assigned</span><strong>6</strong><small>1 in progress</small></div>
+            </div>
+            <div class="overview-content">
+              <div class="workspace-card spend-card"><div class="card-heading"><div><h4>License spend by team</h4><p>Monthly estimate based on active subscriptions</p></div><span>${total.toLocaleString("en-US")} total</span></div>
+                <div class="spend-chart"><div class="spend-row"><span>Client delivery</span><div><i style="width:91%"></i></div><strong>$1,744</strong></div><div class="spend-row"><span>Operations</span><div><i style="width:100%"></i></div><strong>$1,919</strong></div><div class="spend-row"><span>Growth</span><div><i style="width:44%"></i></div><strong>$840</strong></div></div>
+                <div class="chart-note"><i class="small-dot teal"></i> 3 tools approved <i class="small-dot amber"></i> 3 in review <i class="small-dot red"></i> 2 need control</div>
+              </div>
+              <div class="workspace-card priority-card"><div class="card-heading"><div><h4>Needs a decision</h4><p>Highest priority items from the review</p></div><button type="button" data-open-view="risks">View all →</button></div><div class="priority-item"><span class="severity severity-high">High</span><div><strong>Client document boundaries</strong><small>Priya Shah · due 31 Oct</small></div></div><div class="priority-item"><span class="severity severity-high">High</span><div><strong>Transcript retention</strong><small>Daniel Lee · due 07 Nov</small></div></div><div class="priority-item"><span class="severity severity-medium">Medium</span><div><strong>Overlapping writing tools</strong><small>Alex Rivera · due 14 Nov</small></div></div></div>
+            </div>
+            <div class="overview-bottom"><div><strong>Recommended next move</strong><p>Set a clear data route for confidential documents, then pilot it with one delivery team.</p></div><button type="button" data-open-view="actions">Open action plan <span>→</span></button></div>
+          </section>
+          <section class="workspace-view" role="tabpanel" id="sample-inventory" aria-labelledby="sample-tab-inventory" data-panel="inventory" hidden>
+            <div class="view-header"><div><p class="view-eyebrow">TOOL INVENTORY</p><h3>Tools in use</h3><p>A shared record of purpose, ownership, spend, and data exposure.</p></div><span class="review-chip">8 tools mapped</span></div>
+            <div class="table-toolbar"><label class="table-search"><span>⌕</span><input type="search" data-tool-search placeholder="Search tools, teams or owners" aria-label="Search tools, teams or owners" /></label><select data-tool-filter aria-label="Filter tools by status"><option value="all">All statuses</option><option value="Approved">Approved</option><option value="In review">In review</option><option value="Needs control">Needs control</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Tool / use case</th><th>Team</th><th>Owner</th><th>Users</th><th>Monthly</th><th>Data</th><th>Status</th></tr></thead><tbody>{tools.map((item) => <tr data-tool-row data-search={`${item.name} ${item.purpose} ${item.team} ${item.owner}`.toLowerCase()} data-status={item.status}><td><strong>{item.name}</strong><small>{item.purpose}</small></td><td>{item.team}</td><td>{item.owner}</td><td>{item.users}</td><td>${item.spend.toLocaleString("en-US")}</td><td>{item.data}</td><td><span class:list={["status-tag", `status-${item.tone}`]}>{item.status}</span></td></tr>)}</tbody></table><p class="empty-state" data-tool-empty hidden>No tools match this search.</p></div>
+            <div class="table-footer"><span data-tool-count>Showing 8 of 8 tools</span><span>Reviewed 24 Oct 2026</span></div>
+          </section>
+          <section class="workspace-view" role="tabpanel" id="sample-risks" aria-labelledby="sample-tab-risks" data-panel="risks" hidden>
+            <div class="view-header"><div><p class="view-eyebrow">RISK REGISTER</p><h3>Open findings</h3><p>Prioritized issues with evidence, accountability, and a recommended decision.</p></div><span class="review-chip">4 open findings</span></div>
+            <div class="risk-summary"><span><i class="small-dot red"></i> 2 high priority</span><span><i class="small-dot amber"></i> 2 medium priority</span><span>4 owners assigned</span></div>
+            <div class="risk-list">{risks.map((risk) => <details class="risk-item"><summary><span class="risk-id">{risk.id}</span><span class:list={["severity",risk.severity === "High" ? "severity-high" : "severity-medium"]}>{risk.severity}</span><span class="risk-title"><strong>{risk.title}</strong><small>{risk.area} · {risk.owner}</small></span><span class="risk-due">Due {risk.due}</span><span class="risk-plus">⌄</span></summary><div class="risk-details"><div><span>Evidence observed</span><p>{risk.evidence}</p></div><div><span>Recommended decision</span><p>{risk.decision}</p></div></div></details>)}</div>
+          </section>
+          <section class="workspace-view" role="tabpanel" id="sample-actions" aria-labelledby="sample-tab-actions" data-panel="actions" hidden>
+            <div class="view-header"><div><p class="view-eyebrow">90-DAY ACTION PLAN</p><h3>Turn findings into work</h3><p>Owners and due dates make the next 90 days visible.</p></div><span class="review-chip"><b data-progress-count>1 of 6</b> in progress or done</span></div>
+            <div class="plan-progress"><div><strong>Action progress</strong><span data-progress-label>0 of 6 completed</span></div><div class="progress-track"><i data-progress-fill></i></div><p>Click a status to move an item through the plan. Changes are local to this sample.</p></div>
+            <div class="action-table-wrap"><table class="action-table"><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Linked risk</th><th>Status</th></tr></thead><tbody>{actions.map((action) => <tr><td><strong>{action.title}</strong><small>{action.phase}</small></td><td>{action.owner}</td><td>{action.due}</td><td>{action.risk}</td><td><button type="button" class="action-status" data-action-status data-status={action.status} aria-label={`Change status for ${action.title}`}>{action.status} <span>⌄</span></button></td></tr>)}</tbody></table></div>
+          </section>
+          <section class="workspace-view" role="tabpanel" id="sample-report" aria-labelledby="sample-tab-report" data-panel="report" hidden>
+            <div class="view-header"><div><p class="view-eyebrow">EXECUTIVE REPORT</p><h3>Decision brief</h3><p>A concise reading of the estate and the decisions to make next.</p></div><button class="print-button" type="button" data-print>Print sample report ↗</button></div>
+            <article class="report"><div class="report-top"><span>AIUTION <b>/ ADVISORY</b></span><span>ILLUSTRATIVE SAMPLE · 24 OCT 2026</span></div><div class="report-title"><p>AI READINESS &amp; WASTE AUDIT</p><h4>Northstar Group<br />Executive summary</h4><span>Prepared for an example organization. All figures and names are fictional.</span></div><div class="report-lead"><span>01 / EXECUTIVE VIEW</span><p>AI use is established across three teams. Eight tools support research, drafting, knowledge search, and intake. The immediate priority is to set a consistent route for confidential material before expanding document analysis and meeting capture.</p></div><div class="report-columns"><div><span>ESTATE</span><strong>8 tools</strong><p>${total.toLocaleString("en-US")} estimated monthly license spend across 3 teams.</p></div><div><span>EXPOSURE</span><strong>2 high-priority risks</strong><p>Confidential document handling and transcript retention need explicit controls.</p></div><div><span>NEXT 90 DAYS</span><strong>6 assigned actions</strong><p>Begin with data boundaries, retention settings and a controlled pilot.</p></div></div><div class="report-recommendation"><span>RECOMMENDED FIRST DECISION</span><p>Approve where confidential documents may be processed, who can authorize exceptions, and how the decision is recorded.</p></div><div class="report-footer"><span>Aiution · Fictional example</span><span>01 / 01</span></div></article>
+          </section>
+        </div>
+      </div>
+    </div>
+    <p class="sample-disclaimer">Interactive example only. Northstar Group, people, dates and figures are fictional; client work is scoped to the actual organization.</p>
+  </Container>
+</section>
+
+<script>
+  function initWorkspace() {
+    const app = document.querySelector<HTMLElement>("[data-workspace]");
+    if (!app || app.dataset.bound) return;
+    app.dataset.bound = "true";
+    const tabs = [...app.querySelectorAll<HTMLButtonElement>("[data-view]")];
+    const panels = [...app.querySelectorAll<HTMLElement>("[data-panel]")];
+    const names: Record<string,string> = { overview: "Overview", inventory: "Tool inventory", risks: "Risk register", actions: "Action plan", report: "Executive report" };
+    function show(view: string, focus = false) {
+      tabs.forEach(tab => { const active = tab.dataset.view === view; tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1; if (active && focus) tab.focus(); });
+      panels.forEach(panel => panel.hidden = panel.dataset.panel !== view);
+      const crumb = app!.querySelector<HTMLElement>("[data-breadcrumb]"); if (crumb) crumb.textContent = names[view];
+    }
+    tabs.forEach((tab, index) => { tab.tabIndex = index === 0 ? 0 : -1; tab.addEventListener("click", () => show(tab.dataset.view || "overview")); tab.addEventListener("keydown", e => { if (!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return; e.preventDefault(); const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (index + (["ArrowDown","ArrowRight"].includes(e.key) ? 1 : -1) + tabs.length) % tabs.length; show(tabs[next].dataset.view || "overview", true); }); });
+    app.querySelectorAll<HTMLButtonElement>("[data-open-view]").forEach(button => button.addEventListener("click", () => show(button.dataset.openView || "overview", true)));
+    const search = app.querySelector<HTMLInputElement>("[data-tool-search]");
+    const filter = app.querySelector<HTMLSelectElement>("[data-tool-filter]");
+    const rows = [...app.querySelectorAll<HTMLTableRowElement>("[data-tool-row]")];
+    function filterRows() { let shown = 0; rows.forEach(row => { const match = (row.dataset.search || "").includes((search?.value || "").trim().toLowerCase()) && (filter?.value === "all" || row.dataset.status === filter?.value); row.hidden = !match; if (match) shown++; }); const count = app!.querySelector<HTMLElement>("[data-tool-count]"); if (count) count.textContent = `Showing ${shown} of ${rows.length} tools`; const empty = app!.querySelector<HTMLElement>("[data-tool-empty]"); if (empty) empty.hidden = shown !== 0; }
+    search?.addEventListener("input", filterRows); filter?.addEventListener("change", filterRows);
+    const statuses = [...app.querySelectorAll<HTMLButtonElement>("[data-action-status]")];
+    function updateProgress() { const done = statuses.filter(b => b.dataset.status === "Done").length; const active = statuses.filter(b => b.dataset.status !== "Open").length; const label = app!.querySelector<HTMLElement>("[data-progress-label]"); const count = app!.querySelector<HTMLElement>("[data-progress-count]"); const fill = app!.querySelector<HTMLElement>("[data-progress-fill]"); if (label) label.textContent = `${done} of ${statuses.length} completed`; if (count) count.textContent = `${active} of ${statuses.length}`; if (fill) fill.style.width = `${done / statuses.length * 100}%`; }
+    statuses.forEach(button => button.addEventListener("click", () => { const next = button.dataset.status === "Open" ? "In progress" : button.dataset.status === "In progress" ? "Done" : "Open"; button.dataset.status = next; button.innerHTML = `${next} <span>⌄</span>`; updateProgress(); }));
+    app.querySelector<HTMLButtonElement>("[data-print]")?.addEventListener("click", () => window.print());
+  }
+  document.addEventListener("astro:page-load", initWorkspace);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initWorkspace, { once: true }); else initWorkspace();
+</script>
+
+<style>
+  .sample-section { padding: 96px 0 100px; scroll-margin-top: 64px; background: #f8f7f1; color: #1d1d24; font-family: Inter, sans-serif; }
+  .sample-intro { display: grid; grid-template-columns: 1fr 440px; gap: 65px; align-items: end; margin-bottom: 32px; }
+  .section-label, .view-eyebrow { color: #282728; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+  .sample-intro h2 { margin-top: 14px; max-width: 680px; font-size: clamp(38px, 4vw, 56px); line-height: 1.1; font-weight: 700; letter-spacing: -.05em; }
+  .sample-intro > p { color: #616671; font-size: 16px; line-height: 1.65; }
+  .workspace { overflow: hidden; background: #ffffff; border: 1px solid #9c9d9e; border-radius: 14px; box-shadow: 0 24px 70px rgba(18,49,55,.11), 0 4px 10px rgba(18,49,55,.04); }
+  .workspace-topbar { height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 22px; border-bottom: 1px solid #f8f7f1; }
+  .workspace-brand, .workspace-top-actions { display: flex; align-items: center; gap: 12px; }
+  .workspace-logo { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 8px; color: #ffffff; background: #1e1e25; font-size: 22px; font-weight: 700; letter-spacing: -.1em; line-height: 1; }
+  .workspace-logo span { color: #b39e69; }
+  .workspace-brand-name { font-size: 13px; font-weight: 750; color: #202025; }
+  .workspace-brand-name span { color: #7c7f86; font-weight: 500; }
+  .sample-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #c0ae7b; border-radius: 99px; color: #2e2b2a; background: #f1eedf; font-size: 11px; font-weight: 700; }
+  .sample-badge i, .small-dot, .sidebar-bottom-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ac955f; }
+  .workspace-avatar { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; color: #2d2b2a; background: #f5f4ea; font-size: 10px; font-weight: 800; }
+  .workspace-shell { display: grid; grid-template-columns: 211px minmax(0,1fr); min-height: 680px; }
+  .workspace-sidebar { display: flex; flex-direction: column; padding: 22px 12px 18px; background: #f7f6ef; border-right: 1px solid #f8f7f1; }
+  .workspace-selector { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid #9e9f9f; border-radius: 8px; background: #ffffff; }
+  .company-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 6px; color: #ffffff; background: #2f2c2b; font-size: 14px; font-weight: 800; }
+  .workspace-selector strong, .workspace-selector small { display: block; white-space: nowrap; }
+  .workspace-selector strong { color: #222226; font-size: 11px; }
+  .workspace-selector small { margin-top: 2px; color: #797c83; font-size: 10px; }
+  .chevron { margin-left: auto; color: #7c7f85; }
+  .nav-label { margin: 34px 11px 11px; color: #7d8087; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  .workspace-nav { display: grid; gap: 4px; }
+  .workspace-nav button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 11px; border-radius: 6px; color: #656974; text-align: left; font-size: 12px; font-weight: 600; transition: background .15s, color .15s; }
+  .workspace-nav button:hover { background: #f6f5ec; color: #242327; }
+  .workspace-nav button[aria-selected="true"] { color: #262528; background: #f3f0e2; font-weight: 750; }
+  .workspace-nav small { margin-left: auto; color: #7e8187; font-size: 10px; }
+  .nav-icon { width: 17px; color: #757981; font-size: 17px; text-align: center; line-height: 1; }
+  .workspace-nav button[aria-selected="true"] .nav-icon { color: #2c292a; }
+  .sidebar-bottom { display: flex; align-items: start; gap: 9px; margin-top: auto; padding: 16px 10px 0; border-top: 1px solid #f8f7f1; color: #787c83; font-size: 10px; line-height: 1.5; }
+  .sidebar-bottom-dot { margin-top: 4px; }
+  .sidebar-bottom strong { color: #302d2b; font-weight: 650; }
+  .workspace-main { min-width: 0; background: #ffffff; }
+  .workspace-utility { display: flex; justify-content: space-between; gap: 18px; min-height: 48px; align-items: center; padding: 0 30px; border-bottom: 1px solid #f8f7f2; color: #747880; font-size: 11px; }
+  .workspace-utility strong { color: #282628; font-weight: 650; }
+  .utility-slash { color: #919396; padding: 0 6px; }
+  .workspace-view { padding: 30px; }
+  .workspace-view[hidden] { display: none; }
+  .view-header { display: flex; justify-content: space-between; align-items: start; gap: 24px; margin-bottom: 27px; }
+  .view-header h3 { margin: 7px 0 7px; color: #202025; font-size: 28px; font-weight: 750; letter-spacing: -.04em; line-height: 1.2; }
+  .view-header p:not(.view-eyebrow) { color: #70747d; font-size: 12px; line-height: 1.5; }
+  .review-chip { margin-top: 7px; padding: 8px 10px; border: 1px solid #9e9f9f; border-radius: 6px; color: #6b6f79; white-space: nowrap; font-size: 10px; }
+  .review-chip b { color: #2b2929; font-weight: 700; }
+  .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 11px; }
+  .metric { min-height: 116px; padding: 16px 16px 13px; border: 1px solid #f8f7f1; border-radius: 8px; box-shadow: 0 2px 7px rgba(22,55,61,.025); }
+  .metric > span, .metric small { display: block; color: #71757d; font-size: 10px; font-weight: 600; }
+  .metric strong { display: block; margin: 13px 0 6px; color: #212126; font-size: 28px; letter-spacing: -.04em; line-height: 1; }
+  .metric small { font-weight: 500; }
+  .small-dot.red { background: #d47570; }
+  .small-dot.amber { background: #d5a452; }
+  .small-dot.teal { background: #7d8f63; }
+  .overview-content { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(250px,.8fr); gap: 12px; margin-top: 13px; }
+  .workspace-card { min-width: 0; padding: 20px; border: 1px solid #f8f7f1; border-radius: 8px; }
+  .card-heading { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
+  .card-heading h4 { color: #242327; font-size: 13px; font-weight: 750; }
+  .card-heading p { margin-top: 4px; color: #797d84; font-size: 10px; }
+  .card-heading > span, .card-heading button { color: #ac955f; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .card-heading button:hover { text-decoration: underline; }
+  .spend-chart { display: grid; gap: 22px; margin: 34px 0 30px; }
+  .spend-row { display: grid; grid-template-columns: 95px minmax(0,1fr) 48px; align-items: center; gap: 12px; color: #686c77; font-size: 10px; }
+  .spend-row > div { height: 9px; border-radius: 10px; background: #f7f6ee; overflow: hidden; }
+  .spend-row i { display: block; height: 100%; border-radius: inherit; background: #a89059; }
+  .spend-row:nth-child(2) i { background: #b09b65; }
+  .spend-row:nth-child(3) i { background: #b9a571; }
+  .spend-row strong { color: #2b292a; text-align: right; font-size: 10px; font-weight: 700; }
+  .chart-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 15px; border-top: 1px solid #f8f7f2; color: #72767e; font-size: 10px; }
+  .chart-note i:not(:first-child) { margin-left: 8px; }
+  .priority-item { display: flex; align-items: start; gap: 11px; padding: 17px 0; border-bottom: 1px solid #f8f7f2; }
+  .priority-item:first-of-type { margin-top: 8px; }
+  .priority-item:last-child { border: 0; padding-bottom: 0; }
+  .priority-item strong, .priority-item small { display: block; }
+  .priority-item strong { color: #2a2829; font-size: 11px; line-height: 1.4; }
+  .priority-item small { margin-top: 4px; color: #7d8086; font-size: 10px; }
+  .severity { display: inline-block; flex: none; border-radius: 4px; padding: 4px 6px; font-size: 9px; line-height: 1; font-weight: 750; }
+  .severity-high { color: #ad5049; background: #fff0ee; }
+  .severity-medium { color: #9b712a; background: #fff5e4; }
+  .overview-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 13px; padding: 17px 20px; border: 1px solid #c0ae7b; border-radius: 8px; background: #f2efe0; }
+  .overview-bottom strong { color: #292729; font-size: 11px; }
+  .overview-bottom p { margin-top: 4px; color: #676b76; font-size: 10px; line-height: 1.5; }
+  .overview-bottom button { flex: none; color: #272628; font-size: 11px; font-weight: 750; }
+  .overview-bottom button span { padding-left: 6px; }
+  .table-toolbar { display: flex; gap: 9px; margin: 0 0 15px; }
+  .table-search { display: flex; align-items: center; gap: 8px; width: min(350px,100%); padding: 0 11px; border: 1px solid #9e9f9f; border-radius: 6px; color: #777a82; }
+  .table-search span { font-size: 21px; }
+  .table-search input { min-width: 0; width: 100%; height: 37px; outline: 0; color: #262528; background: transparent; font-size: 11px; }
+  .table-toolbar select { padding: 0 10px; border: 1px solid #9e9f9f; border-radius: 6px; color: #626772; background: #ffffff; font-size: 11px; }
+  .table-wrap, .action-table-wrap { overflow-x: auto; border: 1px solid #f7f6f0; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+  thead { background: #f6f5ec; }
+  th { padding: 12px 13px; color: #797c83; font-size: 9px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  td { padding: 13px; border-top: 1px solid #f7f6f0; color: #656a74; font-size: 10px; white-space: nowrap; }
+  td strong, td small { display: block; }
+  td strong { color: #282728; font-size: 11px; font-weight: 700; }
+  td small { margin-top: 3px; color: #808389; font-size: 9px; }
+  tbody tr:hover { background: #f4f2e6; }
+  tbody tr[hidden] { display: none; }
+  .status-tag { display: inline-block; padding: 5px 6px; border-radius: 4px; font-size: 9px; font-weight: 750; }
+  .status-approved { color: #2f2d2b; background: #f2efe0; }
+  .status-review { color: #9b712a; background: #fff5e4; }
+  .status-risk { color: #ad5049; background: #fff0ee; }
+  .table-footer { display: flex; justify-content: space-between; padding: 12px 3px; color: #7c7f85; font-size: 10px; }
+  .empty-state { padding: 28px; color: #72767e; font-size: 11px; text-align: center; }
+  .empty-state[hidden] { display: none; }
+  .risk-summary { display: flex; gap: 24px; align-items: center; padding: 15px 17px; margin-bottom: 13px; border: 1px solid #f7f6ef; border-radius: 7px; background: #f6f4eb; color: #6b6f79; font-size: 10px; }
+  .risk-summary span { display: inline-flex; align-items: center; gap: 7px; }
+  .risk-item { border: 1px solid #f8f7f1; border-radius: 7px; margin-bottom: 9px; }
+  .risk-item summary { display: flex; align-items: center; gap: 16px; min-height: 71px; padding: 13px 17px; cursor: pointer; list-style: none; }
+  .risk-item summary::-webkit-details-marker { display: none; }
+  .risk-id { color: #7b7e85; font-size: 10px; font-weight: 750; }
+  .risk-title { flex: 1; }
+  .risk-title strong, .risk-title small { display: block; }
+  .risk-title strong { color: #272528; font-size: 11px; }
+  .risk-title small { margin-top: 5px; color: #7c7f86; font-size: 10px; }
+  .risk-due { color: #777b82; white-space: nowrap; font-size: 10px; }
+  .risk-plus { color: #777a82; font-size: 17px; transition: transform .2s; }
+  .risk-item[open] .risk-plus { transform: rotate(180deg); }
+  .risk-details { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 18px 24px 22px 82px; border-top: 1px solid #f8f7f2; background: #f4f2e6; }
+  .risk-details span { color: #757981; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .risk-details p { margin-top: 8px; color: #626772; font-size: 11px; line-height: 1.65; }
+  .plan-progress { padding: 18px 20px; margin-bottom: 15px; border: 1px solid #f8f7f0; border-radius: 7px; background: #f6f4eb; }
+  .plan-progress > div:first-child { display: flex; justify-content: space-between; color: #2b2929; font-size: 11px; }
+  .plan-progress > div:first-child span { color: #73767f; }
+  .progress-track { height: 8px; margin: 15px 0 9px; border-radius: 8px; background: #f7f6ef; overflow: hidden; }
+  .progress-track i { display: block; width: 0; height: 100%; background: #ac955e; transition: width .25s; }
+  .plan-progress p { color: #7c7f86; font-size: 10px; }
+  .action-status { min-width: 88px; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 1px solid #9d9e9e; border-radius: 5px; color: #6d717a; background: #ffffff; font-size: 9px; font-weight: 700; }
+  .action-status[data-status="In progress"] { color: #a2772b; background: #fff8ea; border-color: #f1e3c6; }
+  .action-status[data-status="Done"] { color: #2f2d2b; background: #f2efe0; border-color: #c0ae7b; }
+  .print-button { padding: 8px 11px; border: 1px solid #c0ae7b; border-radius: 5px; color: #292829; font-size: 10px; font-weight: 750; }
+  .report { max-width: 735px; margin: 0 auto; padding: 36px 44px 30px; border: 1px solid #f8f7f1; box-shadow: 0 7px 28px rgba(28,59,64,.09); }
+  .report-top, .report-footer { display: flex; justify-content: space-between; gap: 15px; color: #7a7d84; font-size: 9px; font-weight: 700; letter-spacing: .05em; }
+  .report-top > span:first-child { color: #272628; font-size: 12px; }
+  .report-top b { color: #7b7e85; font-weight: 500; }
+  .report-title { margin: 44px 0 32px; }
+  .report-title > p, .report-lead > span, .report-columns span, .report-recommendation span { color: #2f2c2b; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+  .report-title h4 { margin: 10px 0 15px; color: #202025; font-size: 31px; line-height: 1.12; letter-spacing: -.05em; }
+  .report-title > span { color: #7b7f85; font-size: 10px; }
+  .report-lead { padding: 21px 0; border-top: 1px solid #9e9f9f; border-bottom: 1px solid #9e9f9f; }
+  .report-lead p { max-width: 610px; margin-top: 10px; color: #2d2b2a; font-size: 13px; line-height: 1.65; }
+  .report-columns { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; padding: 26px 0; }
+  .report-columns strong { display: block; margin: 9px 0; color: #262528; font-size: 16px; }
+  .report-columns p { color: #72767e; font-size: 10px; line-height: 1.6; }
+  .report-recommendation { padding: 19px; background: #f2efe1; border-left: 3px solid #2f2c2b; }
+  .report-recommendation p { margin-top: 8px; color: #2a2829; font-size: 12px; line-height: 1.55; }
+  .report-footer { margin-top: 36px; padding-top: 13px; border-top: 1px solid #f7f6f0; }
+  .sample-disclaimer { margin-top: 18px; color: #757880; font-size: 11px; line-height: 1.5; }
+  .workspace-utility, .workspace-nav button, .view-header p:not(.view-eyebrow), .metric > span, .metric small, .card-heading p, .spend-row, .priority-item strong, .priority-item small, .overview-bottom p, td, .risk-title strong, .risk-title small, .risk-details p, .plan-progress p { font-size: 12px; }
+  th, .status-tag, .severity, .risk-details span, .report-title > p, .report-lead > span, .report-columns span, .report-recommendation span { font-size: 10px; }
+  .workspace button:focus-visible, .workspace input:focus-visible, .workspace select:focus-visible, .workspace summary:focus-visible { outline: 2px solid #a9925b; outline-offset: 2px; }
+  @media (max-width: 1023px) { .sample-intro { grid-template-columns: 1fr; gap: 12px; } .sample-intro > p { max-width: 700px; } .workspace-shell { grid-template-columns: 175px minmax(0,1fr); } .workspace-view { padding: 22px; } .metrics { grid-template-columns: repeat(2,1fr); } .overview-content { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .sample-section { padding: 70px 0; } .workspace-topbar { padding: 0 13px; } .workspace-brand-name span, .workspace-avatar, .workspace-utility > span:last-child { display: none; } .workspace-shell { display: block; } .workspace-sidebar { display: block; padding: 10px; border-right: 0; border-bottom: 1px solid #f8f7f1; } .workspace-selector, .nav-label, .sidebar-bottom { display: none; } .workspace-nav { display: flex; overflow-x: auto; gap: 3px; } .workspace-nav button { flex: none; width: auto; white-space: nowrap; padding: 9px; } .workspace-nav small { display: none; } .workspace-utility { min-height: 38px; padding: 0 17px; } .workspace-view { padding: 20px 16px; } .view-header { display: block; } .view-header .review-chip, .view-header .print-button { display: inline-block; margin-top: 15px; } .metrics { gap: 8px; } .metric { min-height: 100px; padding: 13px; } .metric strong { font-size: 24px; } .overview-bottom { display: block; } .overview-bottom button { margin-top: 12px; } .risk-summary { flex-wrap: wrap; gap: 9px 15px; } .risk-item summary { gap: 7px; padding: 12px; } .risk-due { display: none; } .risk-details { grid-template-columns: 1fr; gap: 14px; padding: 15px; } .report { padding: 24px 20px; } .report-columns { grid-template-columns: 1fr; gap: 12px; } }
+  @media print { :global(body) { background: white !important; } .sample-intro, .workspace-topbar, .workspace-sidebar, .workspace-utility, .sample-disclaimer, .view-header, .sample-section :global(nav) { display: none !important; } .sample-section { padding: 0; background: white; } .workspace, .report { border: 0; box-shadow: none; } .workspace-shell { display: block; } .workspace-view { display: none !important; padding: 0; } #sample-report { display: block !important; } }
+</style>

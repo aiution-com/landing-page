@@ -93,10 +93,10 @@ import Container from "../../components/Container.astro";
                   <div>
                     <span class="font-semibold">After the Mathematics</span>
                   </div>
-                  <div class="font-mono text-[10px] text-emerald-600">PROBABILITIES • SUM = 1.000</div>
+                  <div class="font-mono text-[10px] text-primary">PROBABILITIES • SUM = 1.000</div>
                 </div>
                 <canvas id="probs-canvas" width="480" height="210" class="w-full"></canvas>
-                <div id="prob-sum" class="mt-2 text-sm font-mono text-emerald-600 font-medium">Sum of all probabilities = 1.000000</div>
+                <div id="prob-sum" class="mt-2 text-sm font-mono text-primary font-medium">Sum of all probabilities = 1.000000</div>
               </div>
 
             </div>
@@ -128,11 +128,11 @@ import Container from "../../components/Container.astro";
               <div id="softmax-math" class="text-[13px] leading-tight text-zinc-700">
                 probability(word) = exp( logit(word) / temperature ) / Σ exp( all_logits / temperature )
               </div>
-              <div class="mt-2 text-emerald-600" id="math-example"></div>
+              <div class="mt-2 text-primary" id="math-example"></div>
             </div>
 
             <!-- Sampling result -->
-            <div id="math-sample-result" class="mt-4 min-h-[42px] text-xl font-light text-center text-emerald-700"></div>
+            <div id="math-sample-result" class="mt-4 min-h-[42px] text-xl font-light text-center text-primary"></div>
 
           </div>
         </div>
@@ -197,7 +197,7 @@ the mat was warm</textarea>
 
                 <div class="mt-auto pt-4">
                   <div class="text-xs text-zinc-500">Integer IDs the model actually receives:</div>
-                  <div id="bpe-ids" class="font-mono text-emerald-600 mt-1 text-lg"></div>
+                  <div id="bpe-ids" class="font-mono text-primary mt-1 text-lg"></div>
                 </div>
               </div>
 
@@ -243,12 +243,12 @@ the mat was warm</textarea>
             <button onclick="doAnalogy('queen','woman','man')" class="text-sm px-6 py-2 rounded-2xl border border-zinc-300">queen − woman + man</button>
             <button onclick="resetConstellation()" class="text-sm px-5 py-2 rounded-2xl border border-zinc-300 ml-auto">Reset stars</button>
           </div>
-          <div id="analogy-result" class="mt-4 min-h-[22px] text-sm font-mono text-emerald-600"></div>
+          <div id="analogy-result" class="mt-4 min-h-[22px] text-sm font-mono text-primary"></div>
 
           <!-- Live Vector Math -->
           <div class="mt-5 rounded-2xl border border-zinc-200 bg-[#F8F7F4] p-4 text-xs font-mono">
             <div class="text-zinc-500 mb-1">LIVE VECTOR MATH (when you use the buttons)</div>
-            <div id="vector-math-display" class="text-emerald-700"></div>
+            <div id="vector-math-display" class="text-primary"></div>
           </div>
 
           <div class="mt-3 text-center">
@@ -366,7 +366,7 @@ the mat was warm</textarea>
             </div>
             <button onclick="growNextInField()" class="rounded-2xl bg-zinc-900 text-white px-8 py-3 text-sm font-medium active:bg-black whitespace-nowrap">GROW THE NEXT WORD</button>
           </div>
-          <div id="field-output" class="mt-4 font-mono text-xl min-h-[32px] text-emerald-700"></div>
+          <div id="field-output" class="mt-4 font-mono text-xl min-h-[32px] text-primary"></div>
         </div>
       </Container>
     </section>
@@ -603,7 +603,7 @@ the mat was warm</textarea>
         const barWidth = Math.max(4, (logit / (maxLogit * 1.1)) * 260);
 
         // bar
-        ctx.fillStyle = logit >= 0 ? '#cdbe78' : '#f87171';
+        ctx.fillStyle = logit >= 0 ? '#cdbe78' : '#ad5049';
         ctx.fillRect(130, y, barWidth, barHeight);
 
         // label
@@ -636,14 +636,14 @@ the mat was warm</textarea>
         const p = probs[i];
         const barWidth = p * 340;
 
-        ctx.fillStyle = '#22c55e';
+        ctx.fillStyle = '#cdbe78';
         ctx.fillRect(130, y, barWidth, barHeight);
 
         ctx.fillStyle = '#111';
         ctx.font = '13px monospace';
         ctx.fillText(word, 8, y + 13);
 
-        ctx.fillStyle = '#166534';
+        ctx.fillStyle = '#a89059';
         ctx.font = '12px monospace';
         ctx.fillText((p * 100).toFixed(1) + '%', 135 + barWidth + 8, y + 13);
       });
@@ -671,7 +671,7 @@ the mat was warm</textarea>
       }
 
       const resultEl = document.getElementById('math-sample-result');
-      resultEl.innerHTML = `→ <span class="font-semibold text-2xl">${chosen}</span> <span class="text-sm text-emerald-500">(${ (chosenProb*100).toFixed(1) }% chance)</span>`;
+      resultEl.innerHTML = `→ <span class="font-semibold text-2xl">${chosen}</span> <span class="text-sm text-primary">(${ (chosenProb*100).toFixed(1) }% chance)</span>`;
 
       // Nice little animation on the probability bars
       const c = document.getElementById('probs-canvas');
@@ -996,13 +996,13 @@ the mat was warm`;
 
         if (isBeingDragged) {
           // Very strong feedback while actively dragging
-          ctx.strokeStyle = '#22c55e';
+          ctx.strokeStyle = '#cdbe78';
           ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.arc(s.x, s.y, 16, 0, Math.PI*2);
           ctx.stroke();
 
-          ctx.fillStyle = '#22c55e';
+          ctx.fillStyle = '#cdbe78';
           ctx.beginPath();
           ctx.arc(s.x, s.y, 10, 0, Math.PI*2);
           ctx.fill();
@@ -1025,18 +1025,18 @@ the mat was warm`;
           ctx.fill();
         }
 
-        const labelColor = isBeingDragged ? '#22c55e' : (isHovered ? '#cdbe78' : (isHL ? '#cdbe78' : '#a1a1aa'));
+        const labelColor = isBeingDragged ? '#cdbe78' : (isHovered ? '#cdbe78' : (isHL ? '#cdbe78' : '#a1a1aa'));
         ctx.fillStyle = labelColor;
         ctx.font = (isBeingDragged || isHovered) ? 'bold 14px monospace' : '13px monospace';
         ctx.fillText(s.id, s.x + 15, s.y + 4);
       });
 
       if (result) {
-        ctx.fillStyle = '#22c55e';
+        ctx.fillStyle = '#cdbe78';
         ctx.beginPath();
         ctx.arc(result.x, result.y, 8, 0, Math.PI*2);
         ctx.fill();
-        ctx.fillStyle = '#22c55e';
+        ctx.fillStyle = '#cdbe78';
         ctx.fillText(result.label, result.x + 12, result.y + 4);
       }
     }
@@ -1179,7 +1179,7 @@ the mat was warm`;
       if (mathEl) {
         mathEl.innerHTML = `
           ${a} = [${wa.vec.map(v=>v.toFixed(1)).join(', ')}]  −  ${b} = [${wb.vec.map(v=>v.toFixed(1)).join(', ')}]  +  ${c} = [${wc.vec.map(v=>v.toFixed(1)).join(', ')}]<br>
-          <span class="text-emerald-600 font-semibold">Result vector ≈ [${rx.toFixed(2)}, ${ry.toFixed(2)}] → closest to ${closest.id}</span>
+          <span class="text-primary font-semibold">Result vector ≈ [${rx.toFixed(2)}, ${ry.toFixed(2)}] → closest to ${closest.id}</span>
         `;
       }
 
@@ -1256,7 +1256,7 @@ the mat was warm`;
         const q = attnQ[i].map(v => v.toFixed(1)).join(',');
         const k = attnK[i].map(v => v.toFixed(1)).join(',');
         const v = attnV[i].map(v => v.toFixed(1)).join(',');
-        html += `<tr><td class="pr-3 py-0.5 text-emerald-400">${tok}</td><td class="py-0.5">[${q}]</td><td class="py-0.5">[${k}]</td><td class="py-0.5">[${v}]</td></tr>`;
+        html += `<tr><td class="pr-3 py-0.5 text-primary">${tok}</td><td class="py-0.5">[${q}]</td><td class="py-0.5">[${k}]</td><td class="py-0.5">[${v}]</td></tr>`;
       });
       html += '</table>';
       el.innerHTML = html;
@@ -1514,7 +1514,7 @@ the mat was warm`;
       const ctx = canvas.getContext('2d');
       for (let i = 0; i < 18; i++) {
         setTimeout(() => {
-          ctx.fillStyle = '#22c55e';
+          ctx.fillStyle = '#cdbe78';
           ctx.beginPath();
           ctx.arc(120 + Math.random()*700, 80 + Math.random()*220, 2.5, 0, Math.PI*2);
           ctx.fill();

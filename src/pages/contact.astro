@@ -3,110 +3,56 @@ import Container from "../components/Container.astro";
 import Layout from "../layouts/Layout.astro";
 
 const contactEmail = "contact@aiution.com";
-const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent("AI Readiness & Waste Audit call")}`;
-
+const subject = encodeURIComponent("AI Readiness & Waste Audit call");
+const body = encodeURIComponent("Hello Aiution,\n\nI'd like to discuss an AI Readiness & Waste Audit.\n\nThe workflow or decision I need help with:\n\nWho is involved and when we need to act:\n\nWhat we have already tried:\n");
+const mailtoHref = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 const reasons = [
   { label: "Governance and compliance", href: "/services#governance" },
-  { label: "Team rollout and enablement", href: "/services#rollout" },
-  { label: "Agents going to production", href: "/services#reliability" },
-  { label: "Legacy modernization", href: "/services#modernization" },
-  { label: "Cost control", href: "/services#cost" },
-  { label: "Vendor evaluation", href: "/services#vendor" },
-  { label: "Data not ready for AI", href: "/services#data" },
-];
-
-const emailPrompts = [
-  "The problem or decision you need help with",
-  "Who is involved and how urgent it is",
-  "What has already been tried, approved, or blocked",
+  { label: "Team rollout", href: "/services#rollout" },
+  { label: "Production agents", href: "/services#reliability" },
+  { label: "AI cost and waste", href: "/services#cost" },
 ];
 ---
 
-<Layout
-  title="Book an AI Readiness & Waste Audit Call | Aiution"
-  description="Book a short call with Aiution to discuss AI waste, confidentiality risk, and the best workflow to improve first."
->
-  <main class="min-w-0 overflow-x-clip pb-20">
-    <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
+<Layout title="Request an AI Audit Call | Aiution" description="Contact Aiution about AI readiness, confidentiality risk, waste, and the right workflow to improve first.">
+  <main id="main-content" class="contact-page">
+    <section class="contact-hero">
       <Container>
-        <div class="grid min-w-0 gap-12 py-20 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,300px)] lg:items-start lg:gap-16">
-          <div class="min-w-0">
-            <p class="max-w-2xl text-xl font-medium leading-8 text-zinc-700 md:text-2xl">
-              Start with one focused conversation.
-            </p>
-            <h1 class="mt-3 max-w-3xl font-SpaceGrotesk text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-zinc-900 md:text-6xl">
-              Book a short call about the <span class="text-primary">AI issue</span> you need to resolve.
-            </h1>
-            <p class="mt-6 max-w-2xl text-xl leading-8 text-zinc-700">
-              We start with a five-day AI Readiness &amp; Waste Audit for law firms, consulting firms, and document-heavy teams.
-            </p>
-
-            <div class="mt-10">
-              <a
-                class="inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-6 py-3.5 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900"
-                href={mailtoHref}
-              >
-                Book a 20-minute audit call
-              </a>
-            </div>
-
-            <p class="mt-4 font-Mono text-sm text-zinc-600">
-              <a class="transition hover:text-zinc-900" href={mailtoHref}>{contactEmail}</a>
-            </p>
-
-            <div class="mt-10 border-t border-[rgba(15,23,42,0.08)] pt-8">
-              <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Include in your email</p>
-              <ul class="mt-4 space-y-3">
-                {emailPrompts.map((prompt) => (
-                  <li class="flex gap-3 text-base leading-7 text-zinc-700">
-                    <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-                    {prompt}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div class="contact-hero__grid">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Start a conversation</p>
+            <h1>Tell us what AI needs to <em>work better.</em></h1>
+            <p class="contact-hero__lead">Share the workflow, risk, or decision that is stuck. We’ll reply with available times for a 20-minute conversation within one business day.</p>
+            <a class="button button--dark" href={mailtoHref}>Request an audit call <span aria-hidden="true">↗</span></a>
+            <p class="contact-hero__email">This opens your email app. You can also write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
           </div>
-
-          <div class="min-w-0 border-t border-[rgba(15,23,42,0.08)] pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">What happens next</p>
-            <ol class="mt-5 space-y-5">
-              <li class="border-l-2 border-primary/50 pl-4">
-                <p class="text-base font-semibold text-zinc-900">We reply with available times within one business day</p>
-                <p class="mt-1 text-sm leading-6 text-zinc-700">Directly from the team, not an intake bot.</p>
-              </li>
-              <li class="border-l-2 border-primary/50 pl-4">
-                <p class="text-base font-semibold text-zinc-900">We identify the best next step</p>
-                <p class="mt-1 text-sm leading-6 text-zinc-700">Usually an audit, implementation pilot, or governance and reliability engagement.</p>
-              </li>
-              <li class="border-l-2 border-primary/50 pl-4">
-                <p class="text-base font-semibold text-zinc-900">We treat it as confidential</p>
-                <p class="mt-1 text-sm leading-6 text-zinc-700">Same discretion and delivery discipline as client work. NDA available if required.</p>
-              </li>
+          <aside class="contact-note">
+            <p class="contact-note__label">BEFORE WE SPEAK</p>
+            <h2>A useful first email includes:</h2>
+            <ol>
+              <li><span>01</span><p>The problem or decision you need help with</p></li>
+              <li><span>02</span><p>Who is involved and how urgent it is</p></li>
+              <li><span>03</span><p>What has already been tried, approved, or blocked</p></li>
             </ol>
+            <p class="contact-note__foot">Please avoid including confidential client material in the first email. An NDA is available if required.</p>
+          </aside>
+        </div>
+      </Container>
+    </section>
+
+    <section class="contact-next">
+      <Container>
+        <div class="contact-next__grid">
+          <div><p class="eyebrow"><span class="eyebrow__line"></span> What happens next</p><h2>A focused call, then a clear scope.</h2></div>
+          <div class="contact-next__steps">
+            <div><span>01 / REPLY</span><p>We send available times within one business day.</p></div>
+            <div><span>02 / DISCUSS</span><p>We learn what is happening and whether an audit is the right starting point.</p></div>
+            <div><span>03 / SCOPE</span><p>We agree on access, deliverables, timeline, and commercial terms before work begins.</p></div>
           </div>
         </div>
       </Container>
     </section>
 
-    <section class="border-b border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.55)]">
-      <Container>
-        <div class="py-12">
-          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Common reasons people reach out</p>
-          <p class="mt-3 max-w-2xl text-base leading-7 text-zinc-700">
-            Not sure how to frame it yet? Find the situation closest to yours on the services page.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            {reasons.map((reason) => (
-              <a
-                href={reason.href}
-                class="border border-[rgba(15,23,42,0.1)] bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:border-zinc-900 hover:text-zinc-900"
-              >
-                {reason.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
+    <section class="contact-reasons"><Container><div class="contact-reasons__inner"><p>Looking for something specific?</p><div>{reasons.map((reason) => <a href={reason.href}>{reason.label} <span aria-hidden="true">↗</span></a>)}</div></div></Container></section>
   </main>
 </Layout>

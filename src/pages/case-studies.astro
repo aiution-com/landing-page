@@ -2,45 +2,74 @@
 import Container from "../components/Container.astro";
 import Layout from "../layouts/Layout.astro";
 
-const cases = [
+const patterns = [
   {
-    client: "Global management consulting firm",
-    challenge: "Sensitive client documents were being analyzed across multiple AI tools without consistent access controls or auditability.",
-    solution: "Aiution designed a secure document intelligence workflow with approved model routes, encrypted storage, role-based permissions, and logging for every prompt, retrieval, and output.",
-    results: ["Reduced unmanaged AI exposure across pilot teams", "Created partner-reviewable audit trails", "Accelerated confidential document review"],
-    quote: "For the first time, I could actually answer a client when they asked how we were handling their data in our AI workflow.",
+    situation: "Confidential client documents spread across AI tools",
+    who: "Knowledge management lead, practice partner",
+    challenge: "Sensitive client documents are being analysed across several AI tools with no agreed rule on what may leave the firm, who approves an exception, or how use is recorded.",
+    approach: [
+      "Inventory every tool touching client material, with owner and purpose",
+      "Map which document classes each tool can legitimately see",
+      "Define the review point: who approves, and where the decision is recorded",
+    ],
+    outcome: "A written data route per document class, an approval path named to a role, and a record that can be shown to a client who asks.",
   },
   {
-    client: "Strategy firm serving regulated clients",
-    challenge: "Teams needed AI support for research and synthesis, but leadership needed a practical governance model before wider adoption.",
-    solution: "Aiution ran an AI governance assessment, mapped high-risk workflows, drafted usage policies, and configured a monitored AI workspace for approved use cases.",
-    results: ["Identified shadow AI risk areas", "Established clear usage policy", "Enabled safer firm-wide experimentation"],
-    quote: "We'd been circling an AI policy for six months. This gave us something real to hand to leadership — and something the team would actually follow.",
+    situation: "An AI policy that exists but is not followed",
+    who: "Operations lead, managing partner",
+    challenge: "The firm has a written AI policy, but staff under deadline pressure cannot apply it inside the tools they actually use, so use drifts back to unsanctioned habits.",
+    approach: [
+      "Compare what the policy says against what the tools permit",
+      "Identify the points where the policy cannot be followed in practice",
+      "Rewrite the control at the workflow step, not in the policy document",
+    ],
+    outcome: "Controls that live inside the workflow, a smaller set of rules people can actually meet, and a way to spot drift early.",
   },
   {
-    client: "Professional services growth team",
-    challenge: "The internal team lacked specialized AI engineering capacity to move from prototype to production.",
-    solution: "Aiution embedded senior AI engineering support to harden data pipelines, set up observability, improve reliability, and prepare deployment documentation.",
-    results: ["Converted prototype into production-ready service", "Improved release confidence", "Reduced dependency on ad hoc contractors"],
-    quote: "They didn't need a briefing on why we can't just push code on a Friday and see what happens. They already knew.",
+    situation: "A pilot that works but has no owner",
+    who: "Innovation lead, IT",
+    challenge: "A promising AI pilot reached real workflows without a plan for review, escalation, reliability, or who carries the ongoing cost when the pilot ends.",
+    approach: [
+      "Define the failure paths and what should happen on each",
+      "Name the owner, the escalation route, and the review cadence",
+      "Set the cost baseline so adoption does not silently expand spend",
+    ],
+    outcome: "A short operating note the team can run against, plus a decision on whether to scale, pause, or retire the workflow.",
+  },
+];
+
+const principles = [
+  {
+    title: "No client material in the first email",
+    text: "The first exchange stays at the level of tools, roles, and process. Documents are shared only after a mutual NDA is in place.",
+  },
+  {
+    title: "Written scope before work begins",
+    text: "Scope, deliverables, timeline, and a fixed ceiling are agreed in one page. No work starts against an open-ended brief.",
+  },
+  {
+    title: "Findings you can show a client",
+    text: "Every finding is written so it can be handed to a client, an insurer, or a regulator without further editing.",
   },
 ];
 ---
 
 <Layout
-  title="Case Studies - Aiution"
-  description="Anonymized examples of Aiution work across AI governance, secure workflows, and production delivery."
+  title="How We Work - Aiution"
+  description="The patterns Aiution audits for in law and consulting firms, and the confidentiality and scope principles each engagement follows."
 >
-  <main class="min-w-0 overflow-x-clip pb-20">
+  <main id="main-content" class="editorial-subpage case-page min-w-0 overflow-x-clip pb-20">
     <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
       <Container>
         <div class="py-16 md:py-20">
-          <p class="section-label">Case studies</p>
+          <p class="section-label">How we work</p>
           <h1 class="mt-5 max-w-3xl font-SpaceGrotesk text-4xl font-bold leading-tight text-zinc-900 md:text-5xl">
-            Work we've done. Names we <span class="text-primary">can't share</span>.
+            The problems we <span class="text-primary">look for first</span>.
           </h1>
           <p class="mt-6 max-w-2xl text-xl leading-8 text-zinc-700">
-            Every engagement involves confidential work, so these are anonymized. The problems, approaches, and outcomes are real.
+            Aiution is a new practice, so there are no client engagements to publish yet. What follows are the three situations
+            the audit is built to surface, and how each is approached. We will publish engagement write-ups as they complete,
+            with client approval.
           </p>
         </div>
       </Container>
@@ -49,35 +78,33 @@ const cases = [
     <section>
       <Container>
         <div class="space-y-6 py-12">
-          {cases.map((study, index) => (
+          {patterns.map((item, index) => (
             <article class="min-w-0 overflow-hidden border border-[rgba(15,23,42,0.08)] bg-white">
               <div class="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                 <div class="border-b border-[rgba(15,23,42,0.08)] p-6 sm:p-8 lg:border-b-0 lg:border-r">
-                  <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">0{index + 1} · Anonymized client</p>
-                  <h2 class="mt-3 text-2xl font-semibold text-zinc-900 md:text-3xl">{study.client}</h2>
-                  <blockquote class="mt-6 border-l-2 border-primary pl-4 text-lg leading-8 text-zinc-700">
-                    "{study.quote}"
-                  </blockquote>
+                  <p class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">0{index + 1} · Common situation</p>
+                  <h2 class="mt-3 text-2xl font-semibold text-zinc-900 md:text-3xl">{item.situation}</h2>
+                  <p class="mt-4 text-sm leading-6 text-zinc-600">Usually raised by: {item.who}</p>
                 </div>
                 <div class="space-y-6 p-6 sm:p-8">
                   <div>
-                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Challenge</h3>
-                    <p class="mt-2 text-base leading-7 text-zinc-700">{study.challenge}</p>
+                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">What is happening</h3>
+                    <p class="mt-2 text-base leading-7 text-zinc-700">{item.challenge}</p>
                   </div>
                   <div>
-                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Solution</h3>
-                    <p class="mt-2 text-base leading-7 text-zinc-700">{study.solution}</p>
-                  </div>
-                  <div>
-                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">Results</h3>
+                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">How the audit approaches it</h3>
                     <ul class="mt-3 space-y-2">
-                      {study.results.map((result) => (
+                      {item.approach.map((step) => (
                         <li class="flex gap-3 text-base leading-7 text-zinc-800">
                           <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-                          {result}
+                          {step}
                         </li>
                       ))}
                     </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-Mono text-xs uppercase tracking-[0.2em] text-zinc-600">What you leave with</h3>
+                    <p class="mt-2 text-base leading-7 text-zinc-700">{item.outcome}</p>
                   </div>
                 </div>
               </div>
@@ -87,11 +114,27 @@ const cases = [
       </Container>
     </section>
 
+    <section class="border-t border-[rgba(15,23,42,0.08)] bg-[#f2f3ef]">
+      <Container>
+        <div class="py-14">
+          <p class="section-label">How engagements run</p>
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            {principles.map((p) => (
+              <div class="border border-[rgba(15,23,42,0.12)] bg-white p-6">
+                <h3 class="text-lg font-semibold text-zinc-900">{p.title}</h3>
+                <p class="mt-3 text-base leading-7 text-zinc-700">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+
     <section class="border-t border-[rgba(15,23,42,0.08)] bg-zinc-900 text-white">
       <Container>
         <div class="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
           <h2 class="max-w-xl text-2xl font-semibold leading-snug md:text-3xl">
-            Dealing with something similar?
+            Recognise one of these?
           </h2>
           <a
             class="inline-flex flex-shrink-0 items-center justify-center border border-white bg-white px-6 py-3.5 text-base font-medium text-zinc-900 transition hover:bg-transparent hover:text-white"

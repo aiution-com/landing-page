@@ -10,12 +10,12 @@ export default {
 		"2xl": "1536px",
 	  },
 	  colors: {
-		primary: "#cdbe78",
+		primary: "#CDBE78",
 		black: "#000000",
 		white: "#FFFFFF",
 		gray: "#0D0C22",
 		stone: "#231F20",
-		lime: "#cdbe78",
+		lime: "#CDBE78",
 		zinc: {
 		  100: "#F3F3F3",
 		  200: "#E8E8EA",
@@ -33,9 +33,9 @@ export default {
       },
 	  extend: {
 		fontFamily: {
-			Manrope: ["Manrope", "sans-serif"],
-			SpaceGrotesk: ["Space Grotesk", "sans-serif"],
-			Mono: ["IBM Plex Mono", "monospace"],
+			Manrope: ["Inter", "sans-serif"],
+			SpaceGrotesk: ["Inter", "sans-serif"],
+			Mono: ["Inter", "sans-serif"],
 		},
 	  },
 	},

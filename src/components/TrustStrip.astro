@@ -1,0 +1,39 @@
+---
+const facts = [
+  {
+    label: "Engagement model",
+    value: "Fixed scope, fixed price",
+    detail: "One page of scope, a defined ceiling, and terms agreed before work starts.",
+  },
+  {
+    label: "Typical fit",
+    value: "Up to 200 people, up to 15 AI tools",
+    detail: "Larger estates are scoped in stages so the first review stays useful rather than thin.",
+  },
+  {
+    label: "Where data goes",
+    value: "Stays with you by default",
+    detail: "Analysis runs on exports and interviews you provide. No client material is submitted to third-party AI tools.",
+  },
+  {
+    label: "Confidentiality",
+    value: "NDA before any document",
+    detail: "Mutual NDA signed before documents are shared. Written data-handling terms agreed per engagement.",
+  },
+];
+---
+
+<section class="trust-strip" aria-label="How engagements are set up">
+  <div class="trust-strip__inner">
+    <p class="trust-strip__label">HOW ENGAGEMENTS ARE SET UP</p>
+    <div class="trust-strip__grid">
+      {facts.map((fact) => (
+        <div class="trust-strip__item">
+          <span class="trust-strip__key">{fact.label}</span>
+          <strong>{fact.value}</strong>
+          <small>{fact.detail}</small>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,198 +1,93 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Container from "../components/Container.astro";
+import SampleDeliverable from "../components/SampleDeliverable.astro";
+import TrustStrip from "../components/TrustStrip.astro";
 
-const blindSpots = [
-  "AI tools enter workflows through individual teams long before governance catches up.",
-  "Prompt quality gets attention, but permissions, auditability, and failure handling do not.",
-  "Vendors get approved before anyone defines data boundaries, review controls, or fallback paths.",
-  "Agent demos look capable until reliability, escalation, and production ownership are tested.",
+const risks = [
+  { number: "01", title: "Tools without clear boundaries", text: "Teams use AI on client work before anyone agrees what data can leave, who approves it, or how use is recorded." },
+  { number: "02", title: "Pilots without an owner", text: "A promising demo reaches real workflows with no plan for review, escalation, reliability, or ongoing cost." },
+  { number: "03", title: "Policies without adoption", text: "Rules exist on paper, but people under deadline pressure cannot follow them in the tools they actually use." },
 ];
-
-const focusAreas = [
-  {
-    title: "Governance and compliance operations",
-    description: "Controls, readiness assessments, and ongoing compliance for teams adopting AI in live operations.",
-  },
-  {
-    title: "Rollout and team enablement",
-    description: "Training, workflow adoption, and structured implementation for internal teams.",
-  },
-  {
-    title: "Agent reliability and security",
-    description: "Testing, hardening, and incident response for agentic systems moving toward production.",
-  },
-  {
-    title: "Modernization and cost control",
-    description: "Legacy workflow upgrades, vendor evaluation, and waste reduction across AI programs.",
-  },
+const steps = [
+  { number: "01", title: "Map what is happening", text: "We review the tools, workflows, people, and decisions already involved in your AI use." },
+  { number: "02", title: "Find exposure and waste", text: "We identify confidentiality gaps, duplicate spend, weak controls, and workflows that need attention first." },
+  { number: "03", title: "Choose a practical next move", text: "You leave with three prioritized opportunities and a 90-day plan your team can act on." },
+];
+const focus = [
+  { label: "Governance", title: "Make safe use possible", text: "Translate policy into permissions, review points, records, and habits that hold up in daily work.", href: "/services#governance" },
+  { label: "Adoption", title: "Move beyond the pilot", text: "Bring teams, knowledge, and workflows together so approved AI gets used well.", href: "/services#rollout" },
+  { label: "Reliability", title: "Prepare for production", text: "Test agents and workflows for failure paths, security issues, and clear human ownership.", href: "/services#reliability" },
 ];
 ---
 
-<Layout
-  title="Aiution - AI Readiness and Governance for Law and Consulting Firms"
-  description="Aiution helps law firms, consulting firms, and document-heavy teams identify AI waste, reduce confidentiality risk, and improve the right workflow first."
->
-  <main class="min-w-0 overflow-x-clip pb-20">
-  <section class="border-b border-[rgba(15,23,42,0.08)] bg-white">
-    <Container>
-      <div class="grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,280px)] lg:items-end lg:gap-16">
-        <div class="min-w-0">
-          <p class="max-w-2xl text-xl font-medium leading-8 text-zinc-700 md:text-2xl">
-            For law firms, consulting firms, and document-heavy teams.
-          </p>
-          <h1 class="mt-3 max-w-4xl font-SpaceGrotesk text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-zinc-900 md:text-6xl lg:text-7xl">
-            They fail because they ignore the <span class="text-primary">operating layer</span>.
-          </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-700 md:text-xl">
-            Start with a five-day AI Readiness &amp; Waste Audit. Find where AI tools create waste or confidentiality risk, then choose the best workflow to improve first.
-          </p>
-          <div class="mt-8 flex flex-row flex-wrap items-center gap-2.5">
-            <a class="inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white hover:text-zinc-900 sm:px-6 sm:py-3.5 sm:text-base" href="/contact">
-              Book a 20-minute audit call
-            </a>
-            <a class="inline-flex items-center justify-center border border-[rgba(15,23,42,0.12)] bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 sm:px-6 sm:py-3.5 sm:text-base" href="#audit">
-              See how the audit works
-            </a>
-          </div>
-        </div>
-
-        <div class="min-w-0 border-t border-[rgba(15,23,42,0.08)] pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">What we mean</p>
-          <p class="mt-4 text-2xl font-semibold leading-snug text-zinc-900">
-            The operating layer is everything that makes AI usable in production.
-          </p>
-          <ul class="mt-5 space-y-3 text-base leading-7 text-zinc-700">
-            <li class="flex gap-3">
-              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-              Governance, permissions, and auditability
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-              Rollout, training, and workflow adoption
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-              Reliability, escalation, and incident response
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary"></span>
-              Modernization, vendor choice, and cost control
-            </li>
-          </ul>
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <section id="audit" class="scroll-mt-24 border-b border-[rgba(15,23,42,0.08)] bg-zinc-900 text-white">
-    <Container>
-      <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.75fr)] lg:items-end lg:gap-16">
-        <div>
-          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">Start here</p>
-          <h2 class="mt-5 max-w-3xl text-3xl font-semibold leading-tight md:text-4xl">AI Readiness &amp; Waste Audit</h2>
-          <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-300">
-            A focused five-day review for teams that need a clear, safe next step—not another generic AI strategy deck.
-          </p>
-        </div>
-        <div class="border border-zinc-700 bg-zinc-800 p-6 sm:p-8">
-          <p class="font-Mono text-xs uppercase tracking-[0.2em] text-primary">You receive</p>
-          <ul class="mt-5 space-y-3 text-base leading-7 text-zinc-100">
-            <li>AI-tool and workflow inventory</li>
-            <li>Waste and confidentiality-risk findings</li>
-            <li>Three prioritized improvement opportunities</li>
-            <li>A practical 90-day action plan</li>
-          </ul>
-          <a class="mt-8 inline-flex items-center justify-center border border-white bg-white px-5 py-3 text-sm font-medium text-zinc-900 transition hover:bg-transparent hover:text-white" href="/contact">
-            Book a 20-minute audit call
-          </a>
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <section class="border-y border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.55)]">
-    <Container>
-      <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_1fr] lg:gap-16">
-        <div>
-          <p class="section-label">Common blind spots</p>
-          <h2 class="mt-5 text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
-            The gaps that show up after the pilot works.
-          </h2>
-          <p class="mt-4 max-w-md text-lg leading-8 text-zinc-700">
-            These patterns appear across regulated firms, product teams, and internal AI programs long before anyone calls it a governance problem.
-          </p>
-        </div>
-        <div class="divide-y divide-[rgba(15,23,42,0.08)] border-y border-[rgba(15,23,42,0.08)] min-w-0">
-          {blindSpots.map((item, index) => (
-            <div class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-5">
-              <span class="font-Mono text-sm font-medium text-zinc-500">0{index + 1}</span>
-              <p class="text-base leading-7 text-zinc-800">{item}</p>
+<Layout title="Aiution | AI Readiness and Governance for Law and Consulting Firms" description="Aiution helps law and consulting firms find AI waste and confidentiality risk, then turn the right workflow into a safe, usable system.">
+  <main id="main-content" class="site-home">
+    <section class="home-hero">
+      <Container>
+        <div class="home-hero__grid">
+          <div class="home-hero__copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span> AI OPERATIONS FOR HIGH-TRUST TEAMS</p>
+            <h1>Know where AI is used. <em>Control what happens next.</em></h1>
+            <p class="home-hero__lead">We map your AI tools, costs, workflows and risks, then give your team a clear plan to make AI useful and accountable in client work.</p>
+            <div class="action-row">
+              <a class="button button--dark" href="/contact">Talk about your AI audit <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#sample-deliverable">Explore a sample workspace <span aria-hidden="true">↓</span></a>
             </div>
-          ))}
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <section class="py-16">
-    <Container>
-      <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p class="section-label">What we work on</p>
-          <h2 class="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
-            Four areas where the operating layer actually matters.
-          </h2>
-        </div>
-        <a class="flex-shrink-0 text-base font-medium text-zinc-900 underline decoration-[rgba(205,190,120,0.8)] decoration-2 underline-offset-4 transition hover:decoration-zinc-900" href="/services">
-          View all services
-        </a>
-      </div>
-      <div class="grid gap-px border border-[rgba(15,23,42,0.08)] bg-[rgba(15,23,42,0.08)] md:grid-cols-2">
-        {focusAreas.map((area, index) => (
-          <div class="bg-white p-6 sm:p-8 min-w-0">
-            <span class="font-Mono text-sm font-medium text-zinc-500">0{index + 1}</span>
-            <h3 class="mt-3 text-xl font-semibold text-zinc-900">{area.title}</h3>
-            <p class="mt-3 text-base leading-7 text-zinc-700">{area.description}</p>
           </div>
-        ))}
-      </div>
-    </Container>
-  </section>
-
-  <section class="border-t border-[rgba(15,23,42,0.08)] bg-white">
-    <Container>
-      <div class="grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div>
-          <p class="section-label">Approach</p>
-          <h2 class="mt-5 max-w-3xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
-            Start with the immediate constraint and build from there.
-          </h2>
-          <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-700">
-            Most engagements begin with one problem: governance rollout, weak reliability, rising cost, vendor confusion, or implementation capacity. We scope from that constraint instead of selling a generic transformation program.
-          </p>
+          <div class="hero-facts" aria-label="What the audit gives you">
+            <p>WHAT YOU GET FROM THE AUDIT</p>
+            <div><span>01</span><strong>A clear inventory</strong><small>Tools, owners, use cases and spend</small></div>
+            <div><span>02</span><strong>Prioritized findings</strong><small>Evidence, exposure and decisions</small></div>
+            <div><span>03</span><strong>An owned action plan</strong><small>Next steps with dates and accountability</small></div>
+          </div>
         </div>
-        <a class="inline-flex flex-shrink-0 items-center justify-center border border-zinc-900 bg-zinc-900 px-6 py-3.5 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900" href="/contact">
-          Book a 20-minute audit call
-        </a>
-      </div>
-    </Container>
-  </section>
+      </Container>
+    </section>
 
-  <section class="border-t border-[rgba(15,23,42,0.08)]">
-    <Container>
-      <div class="py-16 text-center">
-        <h2 class="mx-auto max-w-2xl text-3xl font-semibold leading-tight text-zinc-900 md:text-4xl">
-          Need a clear next step for your AI program?
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-zinc-700">
-          Tell us the workflow, risk, or decision that is stuck. We will help you identify the right place to start.
-        </p>
-        <a class="mt-8 inline-flex items-center justify-center border border-zinc-900 bg-zinc-900 px-7 py-4 text-base font-medium text-white transition hover:bg-white hover:text-zinc-900" href="/contact">
-          Book a 20-minute audit call
-        </a>
-      </div>
-    </Container>
-  </section>
+    <TrustStrip />
+
+    <SampleDeliverable />
+
+    <section id="audit" class="audit-section">
+      <Container>
+        <div class="audit-section__grid">
+          <div class="audit-section__intro">
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Start here</p>
+            <h2>Five days to a <em>clearer next move.</em></h2>
+            <p>The AI Readiness &amp; Waste Audit is a fixed-scope review of how AI is used today and where it may be creating unnecessary cost or confidentiality risk. It is sized for one practice group, not a whole firm.</p>
+            <a class="button button--light" href="/contact">Request an audit call <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="audit-section__detail">
+            <div class="audit-section__meta"><span>AI READINESS &amp; WASTE AUDIT</span><span>FIVE-DAY REVIEW</span></div>
+            <div class="audit-section__deliverable"><span class="audit-section__index">01</span><div><h3>Inventory</h3><p>AI tools and the workflows in which they are used.</p></div></div>
+            <div class="audit-section__deliverable"><span class="audit-section__index">02</span><div><h3>Findings</h3><p>Waste, confidentiality risk, and control gaps.</p></div></div>
+            <div class="audit-section__deliverable"><span class="audit-section__index">03</span><div><h3>Priorities</h3><p>Three improvement opportunities, ranked for action.</p></div></div>
+            <div class="audit-section__deliverable"><span class="audit-section__index">04</span><div><h3>Roadmap</h3><p>A practical 90-day plan for the first workflow to improve.</p></div></div>
+            <p class="audit-section__foot">Fixed scope and price, set out on one page. Typically one practice group of up to 200 people and 15 AI tools; larger estates are reviewed in stages. Scope and commercial terms are agreed after an initial conversation.</p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-pad problem-section"><Container>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> Where firms get stuck</p><h2>When the pilot works, <em>the harder questions begin.</em></h2></div><p>AI adoption often gets ahead of the decisions that make it safe and useful in real client work.</p></div>
+      <div class="problem-list">{risks.map((risk) => <div class="problem-list__row"><span>{risk.number}</span><h3>{risk.title}</h3><p>{risk.text}</p><span class="problem-list__arrow" aria-hidden="true">↗</span></div>)}</div>
+    </Container></section>
+
+    <section class="section-pad process-section"><Container>
+      <div class="section-heading section-heading--stack"><p class="eyebrow"><span class="eyebrow__line"></span> How the audit works</p><h2>From scattered AI use <em>to a decision you can defend.</em></h2></div>
+      <div class="process-grid">{steps.map((step) => <article><span class="process-grid__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
+    </Container></section>
+
+    <section class="section-pad focus-section"><Container>
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> After the audit</p><h2>Build the part that <em>needs to work next.</em></h2></div><p>We can help implement the controls, workflows, and production practices the review brings into focus.</p></div>
+      <div class="focus-grid">{focus.map((item) => <a href={item.href}><span>{item.label}</span><h3>{item.title}</h3><p>{item.text}</p><strong>Explore service <span aria-hidden="true">↗</span></strong></a>)}</div>
+      <a class="text-link focus-section__all" href="/services">See all services <span aria-hidden="true">↗</span></a>
+    </Container></section>
+
+    <section class="proof-section"><Container><div class="proof-section__inner"><div><p class="eyebrow"><span class="eyebrow__line"></span> Work in practice</p><h2>See how we approach <em>confidential AI work.</em></h2></div><div><p>The three situations we look for first, and the confidentiality and scope rules every engagement follows.</p><a class="button button--outline" href="/case-studies">See how we work <span aria-hidden="true">↗</span></a></div></div></Container></section>
+
+    <section class="closing-section"><Container><div class="closing-section__inner"><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Begin with one conversation</p><h2>Know where to start.<br /><em>Know what to fix.</em></h2><p>Tell us which workflow, risk, or decision is slowing you down. We’ll reply with available times within one business day.</p><a class="button button--light" href="/contact">Request an audit call <span aria-hidden="true">↗</span></a></div></Container></section>
   </main>
 </Layout>
